@@ -868,3 +868,6 @@ body.immersive .find-lede{color:#d9f3f0;font-size:1.1rem;margin:0 0 24px}
 .sp-person div span:last-child{color:#636466;font-size:.85rem}
 @media(max-width:900px){.speaker-info{grid-template-columns:1fr}}
 @media(max-width:520px){.sp-grid{grid-template-columns:48px 1fr 1fr;gap:5px}.sp-cell{font-size:.8rem;padding:5px 7px}}
+.sp-info-section{padding-bottom:0}
+body.immersive .sp-form-title{color:#fff;font-size:clamp(1.8rem,3vw,2.3rem);margin:0 0 16px}
+body.immersive .speaker-hero .hero-actions{margin:18px 0 6px}

@@ -1,5 +1,10 @@
 # Changelog
 
+## Version 6.6.1: speaker page order
+
+### Changed
+- On the speaker page, **The day at a glance** and **Who is speaking** now come first, straight after the banner, and the lunch form follows under the heading "Choose your lunch". The banner has a **Choose my lunch** button that jumps to the form, and a link to the day and speakers.
+
 ## Version 6.6: speakers see the day and who else is speaking
 
 ### New

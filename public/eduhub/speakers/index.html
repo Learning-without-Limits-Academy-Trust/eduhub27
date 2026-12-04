@@ -24,6 +24,7 @@
       <h1>Book your lunch</h1>
       <p>Thank you for speaking at <span id="sp-title">EduHub 2027: Better Together</span>. Please let us know what you would like for lunch, and anything we can do to make your day easier.</p>
       <p class="hero-quorn">The Quorn in our meals has been supplied locally and free of charge. We are very grateful for this generous support.</p>
+      <div class="hero-actions"><a class="button hero-button" href="#sp-form-title">Choose my lunch</a><a class="hero-link" href="#sp-info">See the day and speakers</a></div>
       <ul class="hero-chips" aria-label="Key details">
         <li id="sp-date">Tuesday 5 January 2027</li>
         <li id="sp-venue">Babington Academy</li>
@@ -40,8 +41,24 @@
   </div>
 </section>
 
+<section class="section hidden sp-info-section" id="sp-info">
+  <div class="container speaker-info">
+    <article class="window sp-card">
+      <h2>The day at a glance</h2>
+      <p class="muted">Primary and secondary colleagues follow slightly different timetables in the middle of the day, so workshops run four times. Your own sessions are listed in your invitation.</p>
+      <div id="sp-day"></div>
+    </article>
+    <article class="window sp-card">
+      <h2>Who is speaking</h2>
+      <p class="muted">You will be in very good company.</p>
+      <div id="sp-speakers" class="sp-speakers"></div>
+    </article>
+  </div>
+</section>
+
 <section class="section">
   <div class="container speaker-wrap">
+    <h2 class="sp-form-title" id="sp-form-title">Choose your lunch</h2>
     <div id="sp-closed" class="form-shell hidden" role="status"></div>
     <div id="sp-message" aria-live="polite"></div>
     <form id="speaker-form" class="form-shell form-grid hidden" novalidate>
@@ -100,20 +117,6 @@
   </div>
 </section>
 
-<section class="section hidden" id="sp-info">
-  <div class="container speaker-info">
-    <article class="window sp-card">
-      <h2>The day at a glance</h2>
-      <p class="muted">Primary and secondary colleagues follow slightly different timetables in the middle of the day, so workshops run four times. Your own sessions are listed in your invitation.</p>
-      <div id="sp-day"></div>
-    </article>
-    <article class="window sp-card">
-      <h2>Who is speaking</h2>
-      <p class="muted">You will be in very good company.</p>
-      <div id="sp-speakers" class="sp-speakers"></div>
-    </article>
-  </div>
-</section>
 </main>
 
 <footer class="footer"><div class="container footer-row"><img src="/assets/lwlat-logo-white.png" alt="Learning without Limits Academy Trust"><p class="footer-text">Learning without Limits Academy Trust <a href="https://www.lwlat.org.uk/">lwlat.org.uk</a></p></div></footer>
