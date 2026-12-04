@@ -16,7 +16,7 @@ export default async request => {
  const {updatedAt,speakerCode,...publicEduhub}=eduhub;
  // Invitation-only workshops appear only for someone using their private link.
  const visible=new Set(eduhub.workshops.filter(w=>hasInvite(w,invite)).map(w=>w.id));
- publicEduhub.sessions=eduhub.sessions.filter(x=>visible.has(x.workshopId)).map(({inviteCode,...x})=>({...x,placesLeft:x.capacity>0?Math.max(0,x.capacity-sessionPlacesTaken(bookings,x.id)):null}));
+ publicEduhub.sessions=eduhub.sessions.filter(x=>visible.has(x.workshopId)).map(({inviteCode,...x})=>({...x,placesLeft:x.closed?0:x.capacity>0?Math.max(0,x.capacity-sessionPlacesTaken(bookings,x.id)):null}));
  publicEduhub.workshops=eduhub.workshops.filter(w=>visible.has(w.id)).map(({adminNotes,inviteCode,...w})=>w);
  if(!eduhub.showAgenda) publicEduhub.agenda=[];
  return json({courses:published,eduhub:{...publicEduhub,effectiveStatus:eduhubEffectiveStatus(eduhub),placesLeft:placesLeft(EDUHUB_ID,eduhub.capacity)}});

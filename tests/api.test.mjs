@@ -358,6 +358,34 @@ await test("a workshop must be chosen in each of their rounds", async () => {
   const r = await sBook(403, { schoolId: school("Example Primary"), sessionIds: [sid("Botheredness", "round-2")] });
   assert.equal(r.status, 400); assert.match(r.data.error, /Round 3, 12:10 to 12:50/);
 });
+await test("busy sessions can be closed, the rest take up to 25, and nobody is stuck when a round is full", async () => {
+  // Records saved before the setting existed get 25 places per session.
+  const u = await import("../netlify/functions/_utils.mjs");
+  assert.equal(u.normaliseEduhub({ rounds: [{ label: "R" }], workshops: [{ title: "A" }] }).sessions[0].capacity, 25);
+  assert.equal(u.normaliseEduhub({ rounds: [{ label: "R" }], workshops: [{ title: "A", capacity: 40 }] }).sessions[0].capacity, 40);
+  // Close Botheredness in round 2.
+  const closeId = sid("Botheredness", "round-2");
+  const saved = await call("eduhub", { method: "POST", auth: true, body: { section: "programme", closedSessions: [closeId] } });
+  assert.equal(saved.status, 200, JSON.stringify(saved.data).slice(0, 300));
+  assert.deepEqual(saved.data.eduhub.closedSessions, [closeId]);
+  const pub = (await call("public-data")).data.eduhub;
+  assert.equal(pub.sessions.find(x => x.id === closeId).placesLeft, 0, JSON.stringify(pub.sessions.find(x => x.id === closeId)).slice(0, 400));
+  const refused = await sBook(430, { schoolId: school("Example Primary"), sessionIds: [closeId, sid("Curious Schools", "round-3")] });
+  assert.equal(refused.status, 409); assert.match(refused.data.error, /just become full/);
+  // Close every round-2 session: staff can still book, leaving that round empty.
+  const round2 = pub.sessions.filter(x => x.roundId === "round-2").map(x => x.id);
+  await call("eduhub", { method: "POST", auth: true, body: { section: "programme", closedSessions: round2 } });
+  const ok = await sBook(431, { schoolId: school("Example Primary"), sessionIds: [sid("Curious Schools", "round-3")] });
+  assert.equal(ok.status, 200, JSON.stringify(ok.data));
+  const id = new URL("http://x" + ok.data.ticketUrl.replace(/^https?:\/\/[^/]+/, "")).searchParams.get("b");
+  await call("booking", { method: "POST", auth: true, body: { id, action: "cancel" } });
+  // Saving the sessions form again keeps the closed list; reopening clears it.
+  const { closedSessions: _ignored, ...form } = prog; // the admin form never sends the closed list
+  await call("eduhub", { method: "POST", auth: true, body: { section: "programme", ...form } });
+  assert.equal((await call("public-data")).data.eduhub.sessions.find(x => x.id === round2[0]).placesLeft, 0);
+  await call("eduhub", { method: "POST", auth: true, body: { section: "programme", closedSessions: [] } });
+  assert.ok((await call("public-data")).data.eduhub.sessions.every(x => !x.closed));
+});
 await test("invitation-only workshops are hidden and need their private link", async () => {
   const withInvite = { section: "programme", ...prog, workshops: [...prog.workshops, { title: "Rational Training", inviteOnly: true, rounds: ["round-3"] }] };
   const saved = (await call("eduhub", { method: "POST", auth: true, body: withInvite })).data.eduhub;

@@ -96,7 +96,9 @@ function choiceTile(x, takenIn){
 // Workshops are optional for governors and trustees, and for everyone if admin allows it.
 const optionalRole = () => ['governor', 'trustee'].includes(currentRole());
 const workshopsOptional = () => !eduhub.requireSessionChoice || optionalRole();
-const noneTile = slot => `<label class="choice-tile choice-none"><input type="radio" name="round-choice" value="" data-round="${esc(slot.key)}" ${choices[slot.key] === '' ? 'checked' : ''}><span class="choice-tile-body"><span class="choice-tile-title">No workshop in this round</span></span></label>`;
+// A round where every workshop is full can be left without one.
+const slotAllFull = slot => slot.items.length > 0 && slot.items.every(x => x.placesLeft === 0);
+const noneTile = (slot, full = false) => `<label class="choice-tile choice-none${full ? ' all-full' : ''}"><input type="radio" name="round-choice" value="" data-round="${esc(slot.key)}" ${choices[slot.key] === '' ? 'checked' : ''}><span class="choice-tile-body"><span class="choice-tile-title">${full ? 'Every workshop in this round is full' : 'No workshop in this round'}</span>${full ? '<span class="choice-tile-speaker">Choose this to carry on with your booking. We will help you find somewhere to go on the day.</span>' : ''}</span></label>`;
 function renderSessionChoices(focusStep){
   const sessions = eduhub.sessions || [];
   const field = $('#sessions-field');
@@ -136,7 +138,7 @@ function renderSessionChoices(focusStep){
         <div class="choice-grid">
           ${optionalRole() ? noneTile(slot) : ''}
           ${slot.items.map(x => choiceTile(x, takenBy[x.workshopId])).join('')}
-          ${!optionalRole() && workshopsOptional() ? noneTile(slot) : ''}
+          ${!optionalRole() && workshopsOptional() ? noneTile(slot) : !optionalRole() && slotAllFull(slot) ? noneTile(slot, true) : ''}
         </div>
       </fieldset></li>`;
     }
@@ -456,7 +458,7 @@ function validate(){
   if(role !== 'trustee' && !usesSchools && !form.organisation.value.trim()) flag(form.organisation, role === 'governor' ? 'Please enter the school you govern.' : 'Please enter your school or team.');
   if(!workshopsOptional() && currentPhase() !== null){
     for(const slot of lastSlots){
-      if(!choices[slot.key]) flag($('#session-options'), `Please choose a workshop for ${slot.label}.`);
+      if(!choices[slot.key] && !(slotAllFull(slot) && choices[slot.key] === '')) flag($('#session-options'), `Please choose a workshop for ${slot.label}.`);
     }
   }
   const email = form.email.value.trim().toLowerCase();

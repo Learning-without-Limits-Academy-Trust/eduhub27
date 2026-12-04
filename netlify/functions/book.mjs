@@ -1,7 +1,7 @@
 import { allergenSummary } from "../../public/assets/allergens.js";
 import { json, readJSON, updateJSON, clean, isEmail, STAFF_DOMAIN, normaliseEduhub, eduhubEffectiveStatus,
   courseBookingClosedReason, placesTaken, activeBooking, makeReference, EDUHUB_ID,
-  slotKey, slotLabel, sessionPlacesTaken, sessionOpenTo, PHASE_NAMES, speakerAccess, todayUK, ATTENDEE_ROLES, isStaffEmail, domainList, hasInvite } from "./_utils.mjs";
+  slotKey, slotLabel, sessionPlacesTaken, sessionOpenTo, PHASE_NAMES, speakerAccess, todayUK, ATTENDEE_ROLES, isStaffEmail, domainList, hasInvite, sessionIsFull } from "./_utils.mjs";
 import { sendConfirmation, ticketUrl, siteOrigin } from "./_tickets.mjs";
 
 const NO_FOOD = "no-food";
@@ -108,7 +108,12 @@ export default async request => {
    }
    // Governors and trustees may choose as many or as few workshops as they like.
    if(eduhub.requireSessionChoice && b.role==="staff"){
-     const slots=[...new Set(eligible.filter(x=>hasInvite(eduhub.workshops.find(w=>w.id===x.workshopId),raw.invite)).map(slotKey))];
+     const visible=eligible.filter(x=>hasInvite(eduhub.workshops.find(w=>w.id===x.workshopId),raw.invite));
+     // A round where every workshop is already full cannot be required, so
+     // nobody is stopped from booking their place for the day.
+     const current=await readJSON("bookings",[]);
+     const hasRoom=x=>!sessionIsFull(x,current);
+     const slots=[...new Set(visible.map(slotKey))].filter(k=>visible.some(x=>slotKey(x)===k && hasRoom(x)));
      const missing=slots.filter(k=>!chosen.some(x=>slotKey(x)===k));
      if(missing.length){
        const first=eligible.find(x=>slotKey(x)===missing[0]);
@@ -138,7 +143,7 @@ export default async request => {
      const waitingList=!speaker && capacity>0 && placesTaken(bookings,b.itemId)>=capacity;
      // A full session is refused outright, so the person can pick another.
      if(!waitingList && b.itemType==="eduhub" && !speaker){
-       const full=eduhub.sessions.find(x=>x.capacity>0 && extra.sessionIds.includes(x.id) && sessionPlacesTaken(bookings,x.id)>=x.capacity);
+       const full=eduhub.sessions.find(x=>extra.sessionIds.includes(x.id) && sessionIsFull(x,bookings));
        if(full) return {result:{fullSession:full.title}};
      }
      const now=new Date().toISOString();

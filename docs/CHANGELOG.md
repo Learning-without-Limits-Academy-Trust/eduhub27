@@ -1,5 +1,12 @@
 # Changelog
 
+## Version 6.7: closing busy sessions and a limit of 25
+
+### New
+- **Places in each workshop session** (EduHub sessions screen). Workshops without their own "Places per round" now take at most this many bookings in each round. It is 25 unless changed, including on the live site, where it applies as soon as this version is published. 0 means no limit.
+- **Close busy sessions** (EduHub sessions, Workshop numbers). Closes every open session with at least the number of bookings you enter (15 to start with). It lists them and asks first. Each session row also has **Close** and **Reopen** buttons. Closed sessions show as "Full in this round" on the booking form. People already booked keep their places.
+- **Nobody is stuck when a round is full.** If every workshop in one of someone's rounds is full or closed, the form offers "Every workshop in this round is full", and they can still book their place for the day.
+
 ## Version 6.6.1: speaker page order
 
 ### Changed

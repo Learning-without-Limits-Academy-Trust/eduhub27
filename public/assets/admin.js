@@ -560,6 +560,7 @@ const readPhoto=holder=>({photoId:holder.dataset.photoId||'',photoPath:holder.da
 function renderProgrammeForm(){
   const e=data.eduhub||{};
   pf.elements.requireSessionChoice.checked=e.requireSessionChoice!==false;
+  pf.elements.sessionCap.value=e.sessionCap??25;
   pf.elements.showAgenda.checked=e.showAgenda!==false;
   renderKeynote(e.keynote||{});
   roundBuilder.innerHTML='';(e.rounds||[]).forEach(r=>addRoundRow(r));
@@ -766,7 +767,7 @@ pf.addEventListener('submit',async e=>{
   if(noGroup){message(`Please tick at least one group for ${noGroup.querySelector('[data-r=label]').value||'each round'}.`,'notice error');return}
   const btn=pf.querySelector('button[type=submit]');btn.disabled=true;
   try{
-    await api('eduhub',{method:'POST',body:JSON.stringify({section:'programme',keynote:readKeynote(),agenda:readAgenda(),showAgenda:pf.elements.showAgenda.checked,rounds,workshops:workshops.filter(x=>x.title),schools:readSchools(),requireSessionChoice:pf.elements.requireSessionChoice.checked})});
+    await api('eduhub',{method:'POST',body:JSON.stringify({section:'programme',keynote:readKeynote(),agenda:readAgenda(),showAgenda:pf.elements.showAgenda.checked,rounds,workshops:workshops.filter(x=>x.title),schools:readSchools(),requireSessionChoice:pf.elements.requireSessionChoice.checked,sessionCap:Number(pf.elements.sessionCap.value)||0})});
     programmeDirty=false;await refresh({keepProgrammeForm:false});message((data.eduhub.clashes||[]).length?'Sessions saved, but the timetable has a clash. See the warning under Workshop numbers.':'Sessions saved. No timetable clashes.',(data.eduhub.clashes||[]).length?'notice error':undefined);
   }catch(err){message(`Sessions were not saved: ${err.message}`,'notice error')}
   finally{btn.disabled=false}
@@ -778,13 +779,32 @@ function renderClashes(){
   const when=a=>`${a.startTime||''}${a.endTime?` to ${a.endTime}`:''}`;
   $('#clash-warning').innerHTML=clashes.length?`<div class="notice error"><p><strong>Timetable clash.</strong> Some people would be in two places at once. Please change the times, the groups ticked under "For", or the groups in each round, then save.</p><ul>${clashes.map(c=>`<li>${escapeHtml(name(c.phase))} staff: ${escapeHtml(c.first.title)} (${escapeHtml(when(c.first))}) overlaps ${escapeHtml(c.second.title)} (${escapeHtml(when(c.second))})</li>`).join('')}</ul></div>`:'';
 }
+// Close sessions to new bookings, one at a time or every busy one at once.
+async function saveClosed(ids,text){
+  try{await api('eduhub',{method:'POST',body:JSON.stringify({section:'programme',closedSessions:ids})});await refresh({keepProgrammeForm:true});message(text)}
+  catch(err){message(`Not saved: ${err.message}`,'notice error')}
+}
+document.addEventListener('click',e=>{
+  const b=e.target.closest('[data-close-session]');
+  if(b){const id=b.dataset.closeSession, closed=new Set(data.eduhub.closedSessions||[]);
+    if(b.dataset.closed==='1')closed.delete(id);else closed.add(id);
+    saveClosed([...closed],b.dataset.closed==='1'?'Session reopened.':'Session closed to new bookings.');}
+  if(e.target.closest('#close-busy')){
+    const limit=Number($('#busy-limit').value)||15;
+    const count=id=>data.bookings.filter(x=>x.itemId===EDUHUB_ID&&statusOf(x)==='booked'&&(x.sessionIds||[]).includes(id)).length;
+    const busy=(data.eduhub.sessions||[]).filter(x=>!x.closed&&count(x.id)>=limit);
+    if(!busy.length){message(`No open sessions have ${limit} or more bookings.`);return}
+    if(!confirm(`Close ${busy.length} session${busy.length===1?'':'s'} with ${limit} or more bookings?\n\n${busy.map(x=>`${x.roundLabel||''} ${x.startTime||''}: ${x.title} (${count(x.id)})`).join('\n')}\n\nPeople already booked keep their places. You can reopen any of them later.`))return;
+    saveClosed([...new Set([...(data.eduhub.closedSessions||[]),...busy.map(x=>x.id)])],`${busy.length} session${busy.length===1?'':'s'} closed to new bookings.`);
+  }
+});
 function renderSessionSummary(){
   renderClashes();
   const sessions=data.eduhub.sessions||[];
   if(!sessions.length){$('#session-summary').innerHTML='<p class="muted">No workshops yet.</p>';return}
   const count=id=>data.bookings.filter(b=>b.itemId===EDUHUB_ID&&statusOf(b)==='booked'&&(b.sessionIds||[]).includes(id)).length;
   const groupsOf=x=>(x.roundPhases||[]).length?` (${x.roundPhases.map(p=>(PHASES.find(y=>y[0]===p)||[])[1]).join(', ')})`:'';
-  $('#session-summary').innerHTML=slotsOf(sessions).map(slot=>`<h3>${escapeHtml(slot.label)}${escapeHtml(groupsOf(slot.items[0]))}</h3><div class="table-wrap"><table class="compact"><thead><tr><th>Workshop</th><th>Room or area</th><th>Booked</th><th></th></tr></thead><tbody>${slot.items.map(x=>{const n=count(x.id);return `<tr><td><strong>${escapeHtml(x.title)}</strong>${x.speakerName?`<br><span class="muted">${escapeHtml(x.speakerName)}</span>`:''}</td><td>${escapeHtml(x.room||'')}</td><td>${n}${x.capacity?` of ${x.capacity}`:''}${x.capacity&&n>=x.capacity?' <span class="status-pill waiting">Full</span>':''}</td><td><a class="button secondary small-button" href="/api/export-bookings?view=register&amp;session=${encodeURIComponent(x.id)}">Register (CSV)</a></td></tr>`}).join('')}</tbody></table></div>`).join('');
+  $('#session-summary').innerHTML=slotsOf(sessions).map(slot=>`<h3>${escapeHtml(slot.label)}${escapeHtml(groupsOf(slot.items[0]))}</h3><div class="table-wrap"><table class="compact"><thead><tr><th>Workshop</th><th>Room or area</th><th>Booked</th><th></th></tr></thead><tbody>${slot.items.map(x=>{const n=count(x.id);return `<tr><td><strong>${escapeHtml(x.title)}</strong>${x.speakerName?`<br><span class="muted">${escapeHtml(x.speakerName)}</span>`:''}</td><td>${escapeHtml(x.room||'')}</td><td>${n}${x.capacity?` of ${x.capacity}`:''}${x.closed?' <span class="status-pill cancelled">Closed</span>':x.capacity&&n>=x.capacity?' <span class="status-pill waiting">Full</span>':''}</td><td><div class="actions"><button type="button" class="ghost small-button" data-close-session="${escapeHtml(x.id)}" data-closed="${x.closed?1:0}">${x.closed?'Reopen':'Close'}</button><a class="button secondary small-button" href="/api/export-bookings?view=register&amp;session=${encodeURIComponent(x.id)}">Register (CSV)</a></div></td></tr>`}).join('')}</tbody></table></div>`).join('');
 }
 
 boot();

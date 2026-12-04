@@ -152,6 +152,7 @@
   <div id="round-builder" class="school-builder"></div>
   <div class="admin-form-actions"><button type="button" class="button secondary" id="add-round">Add round</button></div>
   <label class="check-label"><input type="checkbox" name="requireSessionChoice"> Staff must choose a workshop in every round</label>
+  <div class="field cap-field"><label for="session-cap">Places in each workshop session</label><input id="session-cap" name="sessionCap" type="number" min="0" max="999" step="1"><span class="field-help">Once a workshop has this many bookings in a round, it shows as full and takes no more. A workshop with its own "Places per round" uses that instead. 0 means no limit. Sessions can also be closed by hand under Workshop numbers.</span></div>
 </div>
 
 <div class="panel field full">
@@ -186,6 +187,8 @@
 <div class="panel">
   <div id="clash-warning" role="alert"></div>
   <h2>Workshop numbers</h2>
+  <div class="busy-tools"><label for="busy-limit">Close every session with</label><input id="busy-limit" type="number" min="1" max="999" value="15"><span>or more bookings</span><button type="button" class="button small-button" id="close-busy">Close busy sessions</button></div>
+  <p class="muted small">Closed sessions show as full on the booking form. People already booked keep their places. Use Reopen to open a session again.</p>
   <p class="muted">Confirmed EduHub places only. Download a register for each workshop in each round. Registers include dietary and accessibility needs for the workshop leader.</p>
   <div id="session-summary"></div>
 </div>

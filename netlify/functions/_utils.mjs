@@ -86,11 +86,11 @@ export const PHASE_NAMES = {primary:"Primary",secondary:"Secondary",central:"Cen
 export const ATTENDEE_ROLES = {staff:"Member of staff",governor:"Governor",trustee:"Trustee"};
 const isTime = v => /^([01]\d|2[0-3]):[0-5]\d$/.test(String(v||""));
 export const defaults = {
-  eduhub:{title:"EduHub 2027: Better Together",date:"2027-01-05",time:"08:00 to 15:00",venue:"Babington Academy",description:"Our annual Trust-wide event for Learning Without Limits Academy Trust staff.",capacity:0,bookingStatus:"coming-soon",bookingDeadline:"",foodChoices:[],askDietary:true,askAccessibility:true,allowNoFood:false,privacyNoticeUrl:"",contactEmail:"",recognitionUrl:"https://forms.cloud.microsoft/e/PsKimNCMdT",speakerBookingOpen:false,speakerCode:"",allowGovernors:true,staffDomains:["wykencroft.coventry.school.uk"],showAgenda:true,schools:[],rounds:[],workshops:[],keynote:{},agenda:[],requireSessionChoice:true}
+  eduhub:{title:"EduHub 2027: Better Together",date:"2027-01-05",time:"08:00 to 15:00",venue:"Babington Academy",description:"Our annual Trust-wide event for Learning Without Limits Academy Trust staff.",capacity:0,bookingStatus:"coming-soon",bookingDeadline:"",foodChoices:[],askDietary:true,askAccessibility:true,allowNoFood:false,privacyNoticeUrl:"",contactEmail:"",recognitionUrl:"https://forms.cloud.microsoft/e/PsKimNCMdT",speakerBookingOpen:false,speakerCode:"",allowGovernors:true,staffDomains:["wykencroft.coventry.school.uk"],showAgenda:true,schools:[],rounds:[],workshops:[],keynote:{},agenda:[],requireSessionChoice:true,sessionCap:25,closedSessions:[]}
 };
 // Fields edited on the admin "EduHub sessions" screen. Each admin screen saves
 // only its own fields, so the two screens cannot overwrite each other.
-export const PROGRAMME_FIELDS = ["schools","rounds","workshops","keynote","agenda","showAgenda","requireSessionChoice","sessions"];
+export const PROGRAMME_FIELDS = ["schools","rounds","workshops","keynote","agenda","showAgenda","requireSessionChoice","sessionCap","closedSessions","sessions"];
 
 // Recommended audience is a guide shown to staff. It does not limit booking.
 export const AUDIENCES = { all: "Open to all", educators: "All educators", leaders: "Anyone who leads a team" };
@@ -179,13 +179,16 @@ function legacySessionsToProgramme(list){
 }
 // Every workshop in every round it runs in, as one bookable "session".
 // A session id is "<workshop id>@<round id>".
-export function programmeSessions(rounds, workshops){
+// sessionCap is the most places in any one workshop session, for workshops
+// that have no limit of their own (0 means no limit).
+// closed lists sessions an administrator has closed to new bookings.
+export function programmeSessions(rounds, workshops, sessionCap=0, closed=[]){
   const out=[];
   for(const r of rounds){
     for(const w of workshops){
       if(w.rounds.length && !w.rounds.includes(r.id)) continue;
       const {rounds:_r, adminNotes:_n, ...rest}=w;
-      out.push({...rest, id:`${w.id}@${r.id}`, workshopId:w.id, roundId:r.id, roundLabel:r.label, roundPhases:r.phases, startTime:r.startTime, endTime:r.endTime});
+      out.push({...rest, capacity: w.capacity > 0 ? w.capacity : sessionCap, closed: closed.includes(`${w.id}@${r.id}`), id:`${w.id}@${r.id}`, workshopId:w.id, roundId:r.id, roundLabel:r.label, roundPhases:r.phases, startTime:r.startTime, endTime:r.endTime});
     }
   }
   return out;
@@ -270,8 +273,10 @@ export function normaliseEduhub(raw){
         : a.kind === "workshop" && a.startTime ? (rounds.find(r => r.startTime === a.startTime)?.id || "") : "" }))
       .sort((a,b)=>(a.startTime||"99").localeCompare(b.startTime||"99"))
       .map((a,_,all) => alignAgendaGroups(a, all, rounds)),
-    sessions: programmeSessions(programme.rounds, programme.workshops),
+    sessions: programmeSessions(programme.rounds, programme.workshops, sessionCapOf(e), closedOf(e)),
+    closedSessions: closedOf(e),
     requireSessionChoice: e.requireSessionChoice !== false,
+    sessionCap: sessionCapOf(e),
     updatedAt: e.updatedAt || ""
   };
 }
@@ -313,6 +318,15 @@ export function agendaClashes(e){
   }
   return out;
 }
+
+// Places per workshop session when a workshop has no limit of its own. Set in
+// admin. Records saved before this setting existed get 25, as agreed in
+// December 2026. 0 means no limit.
+const sessionCapOf = e => e && e.sessionCap !== undefined && e.sessionCap !== null && e.sessionCap !== "" ? Math.max(0, Math.min(999, Math.floor(Number(e.sessionCap) || 0))) : 25;
+
+const closedOf = e => [...new Set((Array.isArray(e?.closedSessions) ? e.closedSessions : []).map(x => String(x).toLowerCase().replace(/[^a-z0-9@-]/g, "").slice(0, 120)).filter(Boolean))];
+// A session takes no more bookings once it is closed or has reached its limit.
+export const sessionIsFull = (s, bookings) => Boolean(s.closed) || (s.capacity > 0 && sessionPlacesTaken(bookings, s.id) >= s.capacity);
 
 // What the public can actually do right now, after deadlines are applied.
 export function eduhubEffectiveStatus(e){

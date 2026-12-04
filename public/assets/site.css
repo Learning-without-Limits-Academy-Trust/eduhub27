@@ -871,3 +871,6 @@ body.immersive .find-lede{color:#d9f3f0;font-size:1.1rem;margin:0 0 24px}
 .sp-info-section{padding-bottom:0}
 body.immersive .sp-form-title{color:#fff;font-size:clamp(1.8rem,3vw,2.3rem);margin:0 0 16px}
 body.immersive .speaker-hero .hero-actions{margin:18px 0 6px}
+.choice-none.all-full{border-color:#d99a00;background:#fff8e6}
+.cap-field{max-width:420px;margin-top:10px}
+.busy-tools{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:6px 0}.busy-tools input{width:80px}
