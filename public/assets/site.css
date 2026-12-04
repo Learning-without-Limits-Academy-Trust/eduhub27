@@ -839,3 +839,32 @@ body.immersive .find-lede{color:#d9f3f0;font-size:1.1rem;margin:0 0 24px}
 .arrived-note{margin:12px 0}
 .show-code{margin:6px 0 10px;padding:12px 16px;border-radius:14px;background:var(--teal,#009189);color:#fff;font-weight:800;font-size:1.15rem;text-align:center}
 .ticket-inline .show-code{display:inline-block}
+
+/* ---------- v6.6: speaker page, the day and who is speaking ---------- */
+.speaker-info{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);gap:24px;align-items:start}
+.sp-card{padding:26px 24px}
+.sp-card h2{margin:0;font-size:1.6rem}
+.sp-card > .muted{margin:4px 0 16px}
+.sp-grid{display:grid;grid-template-columns:62px 1fr 1fr;gap:6px 8px}
+.sp-col{border-radius:10px;padding:7px 10px;color:#fff;font-weight:800;font-size:.9rem}
+.sp-col.a{background:var(--teal)}.sp-col.b{background:var(--b-purple,#6F2789)}
+.sp-time{font-weight:900;color:#00524E;font-variant-numeric:tabular-nums;padding-top:6px;line-height:1.1}
+.sp-time small{display:block;font-weight:600;color:#636466;font-size:.75rem}
+.sp-span{grid-column:2 / 4}
+.sp-cell{border-left:4px solid #cfdedd;border-radius:8px;background:#F2F7F7;padding:6px 10px;display:grid;font-size:.88rem;line-height:1.25}
+.sp-cell span:not(.sp-kind){color:#636466;font-size:.8rem}
+.sp-cell.kind-workshop{border-left-color:#6F2789;background:#F4ECF8}
+.sp-cell.kind-keynote{border-left-color:var(--teal)}
+.sp-cell.kind-break,.sp-cell.kind-lunch{border-left-color:#F5BA19}
+.sp-cell.kind-arrival{border-left-color:#ACCE33}
+.sp-cell.kind-awards{border-left-color:#c98a1a;background:#FBF4E4}
+.sp-kind{font-size:.68rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:#00706A}
+.sp-speakers{display:grid;gap:10px}
+.sp-person{display:flex;gap:12px;align-items:center}
+.sp-person img,.sp-initials{width:52px;height:52px;border-radius:50%;object-fit:cover;object-position:center 22%;flex:none}
+.sp-initials{display:grid;place-items:center;background:#E6F4F3;color:#00706A;font-weight:900}
+.sp-person div{display:grid;line-height:1.25}
+.sp-person strong{font-size:1rem}
+.sp-person div span:last-child{color:#636466;font-size:.85rem}
+@media(max-width:900px){.speaker-info{grid-template-columns:1fr}}
+@media(max-width:520px){.sp-grid{grid-template-columns:48px 1fr 1fr;gap:5px}.sp-cell{font-size:.8rem;padding:5px 7px}}

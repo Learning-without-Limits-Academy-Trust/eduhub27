@@ -73,6 +73,41 @@ form.addEventListener('submit', async ev => {
   }
 });
 
+// ---------- The day at a glance, and who else is speaking ----------
+const photoSrc = x => x.photoId ? `/api/photo?id=${encodeURIComponent(x.photoId)}` : (x.photoPath || '');
+const KIND = { arrival:'Arrival', keynote:'Keynote', workshop:'Workshop', break:'Break', lunch:'Lunch', awards:'Awards' };
+function dayCell(a){
+  if(!a) return '<div class="sp-cell empty"></div>';
+  const round = (eduhub.rounds || []).find(r => r.id === a.roundId);
+  const title = a.kind === 'workshop' && round ? `Workshop: ${round.label}` : a.title;
+  return `<div class="sp-cell kind-${esc(a.kind)}">${KIND[a.kind] ? `<span class="sp-kind">${KIND[a.kind]}</span>` : ''}<strong>${esc(title)}</strong>${a.location ? `<span>${esc(a.location)}</span>` : ''}</div>`;
+}
+function renderInfo(){
+  const agenda = eduhub.agenda || [];
+  const forPhase = (a, p) => !(a.groups || []).length || a.groups.includes(p);
+  const times = [...new Set(agenda.map(a => a.startTime))];
+  const rows = times.map(t => {
+    const here = agenda.filter(a => a.startTime === t);
+    const shared = here.find(a => !(a.groups || []).length);
+    const end = here[0]?.endTime ? `<small>to ${esc(here[0].endTime)}</small>` : '';
+    if(shared) return `<div class="sp-time">${esc(t)}${end}</div><div class="sp-span">${dayCell(shared)}</div>`;
+    const a = here.find(x => forPhase(x, 'primary')), b = here.find(x => forPhase(x, 'secondary'));
+    return `<div class="sp-time">${esc(t)}${end}</div>${dayCell(a)}${dayCell(b)}`;
+  }).join('');
+  $('#sp-day').innerHTML = agenda.length ? `<div class="sp-grid">
+      <div></div><div class="sp-col a">Primary and central</div><div class="sp-col b">Secondary</div>${rows}</div>` : '<p class="muted">The timetable will appear here soon.</p>';
+  const k = eduhub.keynote || {};
+  const people = [
+    ...(k.name ? [{ name: k.name, title: k.role || 'Keynote speaker', role: 'Keynote', photo: photoSrc(k) }] : []),
+    ...(eduhub.workshops || []).filter(w => w.speakerName && !w.inviteOnly).map(w => ({ name: w.speakerName, title: w.title, role: 'Workshop', photo: photoSrc(w) }))
+  ];
+  const initials = n => n.split(/\s+/).filter(Boolean).slice(0, 2).map(x => x[0]).join('').toUpperCase();
+  $('#sp-speakers').innerHTML = people.map(p => `<div class="sp-person">
+      ${p.photo ? `<img src="${esc(p.photo)}" alt="" loading="lazy">` : `<span class="sp-initials" aria-hidden="true">${esc(initials(p.name))}</span>`}
+      <div><span class="sp-kind">${esc(p.role)}</span><strong>${esc(p.name)}</strong><span>${esc(p.title)}</span></div></div>`).join('');
+  $('#sp-info').classList.remove('hidden');
+}
+
 (async () => {
   try{
     const [access, pub] = await Promise.all([
@@ -94,6 +129,7 @@ form.addEventListener('submit', async ev => {
     $('#dietary-field').classList.toggle('hidden', eduhub.askDietary === false);
     $('#accessibility-field').classList.toggle('hidden', eduhub.askAccessibility === false);
     form.classList.remove('hidden');
+    renderInfo();
   }catch{
     closed('This page could not be loaded. Please try again shortly.');
   }

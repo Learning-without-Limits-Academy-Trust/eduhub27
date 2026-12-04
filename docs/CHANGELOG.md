@@ -1,5 +1,10 @@
 # Changelog
 
+## Version 6.6: speakers see the day and who else is speaking
+
+### New
+- The speaker lunch page now shows, below the form, **The day at a glance** (the structure of the day, with the primary and central timetable beside the secondary one) and **Who is speaking** (the keynote and every workshop speaker, with photo, name and session). Both update automatically from admin. Invitation-only workshops, such as Rational Training, are not shown. They appear only with a valid speaker link.
+
 ## Version 6.5: clearer tickets and poster
 
 ### Changed

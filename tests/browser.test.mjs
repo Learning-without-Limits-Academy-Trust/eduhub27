@@ -490,8 +490,17 @@ await step("speakers book lunch through the private link", async () => {
   await sp.goto(BASE + "/eduhub/speakers/?code=wrong");
   await sp.waitForSelector("#sp-closed:not(.hidden)");
   assert.match(await sp.textContent("#sp-closed"), /not valid/);
+  assert.ok(await sp.isHidden("#sp-info"));
   await sp.goto(link.replace(/^https?:\/\/[^/]+/, BASE));
   await sp.waitForSelector("#speaker-form:not(.hidden)");
+  // With a valid link, speakers also see the day at a glance and who else is speaking.
+  await sp.waitForSelector("#sp-info:not(.hidden)");
+  const info = await sp.textContent("#sp-info");
+  assert.match(info, /Primary and central[\s\S]*Secondary/);
+  assert.match(info, /Keynote[\s\S]*Graham Allcott/);
+  assert.match(info, /Hywel Roberts/);
+  assert.doesNotMatch(info, /Rational Training/); // invitation-only workshops stay private
+  if (shots) await sp.locator("#sp-info").screenshot({ path: `${shots}/09b-speaker-info.png` });
   await sp.fill("#firstName", "Hywel"); await sp.fill("#lastName", "Roberts"); await sp.fill("#email", "hywel@independentthinking.example");
   await sp.selectOption("#leading", { index: 2 });
   await sp.locator(".food-option").nth(1).locator("input").check(); await sp.check("#consent");
