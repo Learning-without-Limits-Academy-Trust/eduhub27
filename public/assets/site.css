@@ -874,3 +874,35 @@ body.immersive .speaker-hero .hero-actions{margin:18px 0 6px}
 .choice-none.all-full{border-color:#d99a00;background:#fff8e6}
 .cap-field{max-width:420px;margin-top:10px}
 .busy-tools{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:6px 0}.busy-tools input{width:80px}
+
+/* ---------- v6.8: fire register ---------- */
+.fire-wrap{max-width:760px;margin:0 auto;padding:18px 14px 60px}
+.fire-head{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.fire-head h1{margin:0;color:var(--red);font-size:2rem}
+.fire-sub{margin:2px 0 0;color:#617579}
+.fire-count{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:14px 0}
+.fire-count div{background:#fff;border-radius:16px;padding:12px;text-align:center;box-shadow:0 8px 25px rgba(19,58,60,.07)}
+.fire-count strong{display:block;font-size:2.2rem;line-height:1;color:var(--teal)}
+.fire-count .fire-missing strong{color:var(--red)}
+.fire-count span{font-size:.85rem;color:#455a5d}
+.fire-tools{display:grid;gap:8px;margin-bottom:12px}
+.fire-tools input[type=search]{font-size:1.1rem;padding:14px}
+.fire-buttons{display:flex;flex-wrap:wrap;gap:8px}
+.fire-rows{list-style:none;margin:0 0 10px;padding:0;display:grid;gap:6px}
+.fire-row label{display:grid;grid-template-columns:32px 1fr auto;gap:0 10px;align-items:center;background:#fff;border:2px solid #d9e6e5;border-radius:12px;padding:10px 12px;cursor:pointer;font-weight:400}
+.fire-row input{width:26px;height:26px;accent-color:#2e8540;grid-row:span 2}
+.fire-name{font-weight:800;font-size:1.1rem}
+.fire-where{grid-column:2;color:#455a5d;font-size:.9rem}
+.fire-in{grid-column:3;grid-row:1 / span 2;color:#617579;font-size:.8rem}
+.fire-row.is-done label{background:#e4f6e8;border-color:#2e8540}
+.fire-row.is-done .fire-name{text-decoration:line-through;text-decoration-thickness:2px}
+.fire-group{font-size:1.05rem;margin:16px 0 6px}
+.fire-group span{font-weight:600;font-size:.85rem;color:#617579}
+.fire-note{margin-top:14px}
+@media print{
+  .fire-noprint,.fire-tools,#fire-offline{display:none!important}
+  .fire-page{background:#fff}
+  .fire-row label{border:1px solid #999;padding:4px 8px;border-radius:0}
+  .fire-rows{gap:0}
+  .fire-count div{box-shadow:none;border:1px solid #999}
+}

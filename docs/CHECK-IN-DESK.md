@@ -41,3 +41,13 @@ Name, school or role (governor, trustee or speaker), and their workshops with ti
 ## Data protection
 
 The desk shows names and schools of everyone booked, and must only be used on a Trust device signed in to admin. **Find my booking** only shows a ticket when both the surname and the booking email address match, and it never says which one was wrong. Please record your Data Protection Officer's approval before the day.
+
+## Fire register
+
+Open **Fire register** from admin (Overview, Registration on the day) or from the check-in desk, on any phone, tablet or laptop signed in to admin. It is at `/admin/fire/`.
+
+- It lists everyone checked in at registration, including speakers, sorted by surname. **Group by school** groups them instead.
+- At the assembly point, tick each person as they are found. The counts show how many are on site, accounted for, and still to find. **Hide people accounted for** leaves only those still missing.
+- It refreshes every 30 seconds while there is a connection. If the connection drops, it keeps showing the last list, and ticks still work. Ticks are kept on that device, so a page reload does not lose them.
+- **Before an alarm:** open the fire register on each fire marshal's phone once registration has closed, so it is already loaded. You can also press **Print** for a paper copy.
+- It does not include anyone who arrived without checking in, caterers, venue staff or other visitors. Use the venue's own signing-in book for those.

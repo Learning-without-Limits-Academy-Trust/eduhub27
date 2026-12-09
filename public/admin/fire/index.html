@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Fire register | EduHub 2027</title>
+<link rel="stylesheet" href="/assets/site.css">
+</head>
+<body class="admin-page fire-page">
+<main class="fire-wrap">
+  <header class="fire-head">
+    <div>
+      <h1>Fire register</h1>
+      <p class="fire-sub" id="fire-updated">Loading</p>
+    </div>
+    <a class="button secondary small-button fire-noprint" href="/admin/">Back to admin</a>
+  </header>
+
+  <div id="fire-signin" class="notice error hidden">Please <a href="/admin/">sign in to admin</a> on this device first, then come back to this page.</div>
+  <div id="fire-offline" class="notice warn hidden fire-noprint">No connection. Showing the register as it was at the time above. Ticks still work.</div>
+
+  <section id="fire-main" class="hidden">
+    <div class="fire-count">
+      <div><strong id="fire-onsite">0</strong><span>on site (checked in)</span></div>
+      <div><strong id="fire-accounted">0</strong><span>accounted for</span></div>
+      <div class="fire-missing"><strong id="fire-left">0</strong><span>still to find</span></div>
+    </div>
+
+    <div class="fire-tools fire-noprint">
+      <input id="fire-search" type="search" placeholder="Search by name or school" aria-label="Search by name or school">
+      <label class="check-label"><input type="checkbox" id="fire-hide-done"> Hide people accounted for</label>
+      <div class="fire-buttons">
+        <button type="button" class="button secondary small-button" id="fire-group">Group by school</button>
+        <button type="button" class="button secondary small-button" id="fire-print">Print</button>
+        <button type="button" class="button ghost small-button" id="fire-reset">Clear all ticks</button>
+      </div>
+    </div>
+
+    <div id="fire-list"></div>
+    <p class="muted small fire-note">This lists everyone checked in at registration, including speakers. Anyone who arrived without checking in, and caterers, venue staff or other visitors, are not on it. Ticks are kept on this device only.</p>
+  </section>
+</main>
+<script type="module" src="/assets/fire.js"></script>
+</body>
+</html>

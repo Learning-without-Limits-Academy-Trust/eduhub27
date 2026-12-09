@@ -412,6 +412,23 @@ await step("on the day: the welcome QR puts people on the desk screen, and one c
   await desk.waitForSelector("#search-results [data-id]");
   assert.match(await desk.textContent("#search-results"), /Alex Taylor/);
   await desk.close();
+  // The fire register lists everyone checked in, and the roll call ticks survive a reload.
+  const fire = await context.newPage();
+  await fire.goto(BASE + "/admin/fire/");
+  await fire.waitForSelector(".fire-row");
+  assert.match(await fire.textContent("#fire-list"), /Taylor, Alex[\s\S]*Example Primary School/);
+  assert.equal((await fire.textContent("#fire-onsite")).trim(), "1");
+  await fire.check("[data-tick]");
+  assert.equal((await fire.textContent("#fire-accounted")).trim(), "1");
+  assert.equal((await fire.textContent("#fire-left")).trim(), "0");
+  await fire.reload(); await fire.waitForSelector(".fire-row.is-done");
+  await snap("05h-fire-register", fire);
+  await fire.close();
+  const outsiderFire = await (await browser.newContext()).newPage();
+  await outsiderFire.goto(BASE + "/admin/fire/");
+  await outsiderFire.waitForSelector("#fire-signin:not(.hidden)");
+  assert.ok(await outsiderFire.isHidden("#fire-main"));
+  await outsiderFire.close();
   // The arrivals list is for administrators only.
   assert.equal((await fetch(BASE + "/api/arrivals")).status, 401);
 });

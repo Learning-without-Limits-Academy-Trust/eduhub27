@@ -1,5 +1,10 @@
 # Changelog
 
+## Version 6.8: fire register
+
+### New
+- **Fire register** (`/admin/fire/`, admin only), linked from admin Overview and the check-in desk. It lists everyone checked in, with their school or role and check-in time, sorted by surname or grouped by school. Tick boxes for the roll call, with counts for on site, accounted for and still to find, a search box and an option to hide people already found. It refreshes every 30 seconds, keeps working without a connection, keeps ticks on the device through a reload, and prints as a paper register.
+
 ## Version 6.7: closing busy sessions and a limit of 25
 
 ### New
