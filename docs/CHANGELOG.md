@@ -1,5 +1,10 @@
 # Changelog
 
+## Version 6.9.1: printable live session bookings
+
+### New
+- **Print or save as PDF** on the live session bookings page. It prints on landscape A4 with the EduHub 27 logo, the date and time it was printed, the totals and the full table. Buttons, the sort menu and the +1 markers are left off, and only full or closed sessions are labelled, to keep it on one page.
+
 ## Version 6.9: quick fire register and live session bookings
 
 ### New

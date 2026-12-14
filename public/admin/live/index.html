@@ -6,6 +6,7 @@
 <meta name="robots" content="noindex,nofollow">
 <title>Live session bookings | EduHub 2027</title>
 <link rel="stylesheet" href="/assets/site.css">
+<style>@page{size:A4 landscape;margin:10mm}</style>
 </head>
 <body class="admin-page live-page">
 <main class="live-wrap">
@@ -14,8 +15,10 @@
     <div>
       <h1>Live session bookings</h1>
       <p class="muted" id="live-updated">Loading</p>
+      <p class="live-printed" id="live-printed"></p>
     </div>
-    <a class="button secondary small-button" href="/admin/">Back to admin</a>
+    <button type="button" class="button small-button live-noprint" id="live-print">Print or save as PDF</button>
+    <a class="button secondary small-button live-noprint" href="/admin/">Back to admin</a>
   </header>
 
   <form id="live-signin" class="panel quick-signin hidden" autocomplete="on">

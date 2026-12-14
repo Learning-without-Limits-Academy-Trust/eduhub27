@@ -57,6 +57,11 @@ function render(){
       <td class="live-total">${total}</td></tr>`).join('');
 }
 
+$('#live-print').addEventListener('click', () => window.print());
+// The printout says exactly when the figures were taken.
+window.addEventListener('beforeprint', () => {
+  $('#live-printed').textContent = `EduHub 2027 workshop bookings, printed ${new Intl.DateTimeFormat('en-GB', { dateStyle: 'full', timeStyle: 'short' }).format(new Date())}. Confirmed bookings only.`;
+});
 $('#live-sort').addEventListener('change', () => { try{ localStorage.setItem('live-sort', $('#live-sort').value); }catch{} render(); });
 $('#live-signin').addEventListener('submit', async e => {
   e.preventDefault();
