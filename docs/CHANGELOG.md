@@ -1,5 +1,10 @@
 # Changelog
 
+## Version 6.12: live food orders
+
+### New
+- **Live food orders** (`/food`, admin only, also in the admin menu). Confirmed orders for every meal, grouped into hot meals and grab bags, with allergens, subtotals, a total and each meal's share. Counts for meals to prepare (including speakers), people bringing their own food, and people with dietary needs, then a confidential list of their names, schools, food choices and details. Refreshes every 20 seconds, shows +1, +2 for new orders, and prints on A4 portrait.
+
 ## Version 6.11: name badges for the Brother QL-800
 
 ### Changed

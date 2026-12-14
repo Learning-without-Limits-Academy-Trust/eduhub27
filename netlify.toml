@@ -16,6 +16,11 @@
   status = 301
 
 [[redirects]]
+  from = "/food"
+  to = "/admin/food/"
+  status = 301
+
+[[redirects]]
   from = "/live"
   to = "/admin/live/"
   status = 301

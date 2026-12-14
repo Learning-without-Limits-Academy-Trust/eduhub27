@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Live food orders | EduHub 2027</title>
+<link rel="stylesheet" href="/assets/site.css">
+<style>@page{size:A4 portrait;margin:12mm}</style>
+</head>
+<body class="admin-page live-page food-page">
+<main class="live-wrap food-wrap">
+  <header class="live-head">
+    <img data-trim src="/assets/Eduhub-logo.png" alt="EduHub 27: Better together" class="desk-logo">
+    <div>
+      <h1>Live food orders</h1>
+      <p class="muted" id="food-updated">Loading</p>
+      <p class="live-printed" id="food-printed"></p>
+    </div>
+    <button type="button" class="button small-button live-noprint" id="food-print">Print or save as PDF</button>
+    <a class="button secondary small-button live-noprint" href="/admin/">Back to admin</a>
+  </header>
+
+  <form id="food-signin" class="panel quick-signin hidden" autocomplete="on">
+    <label for="food-password"><strong>Admin password</strong></label>
+    <input id="food-password" type="password" autocomplete="current-password" required>
+    <button class="button" type="submit">Show food orders</button>
+    <p class="muted small" id="food-signin-msg">You stay signed in on this device for 12 hours.</p>
+  </form>
+
+  <section id="food-main" class="hidden">
+    <div class="live-totals" id="food-totals"></div>
+    <p class="muted small live-noprint">Confirmed bookings only, including speakers. Refreshes every 20 seconds. New orders since you opened this page show as +1, +2 and so on.</p>
+    <div class="table-wrap"><table class="live-table food-table">
+      <thead><tr><th>Food choice</th><th>Contains</th><th class="num">Orders</th><th class="food-share-head">Share</th></tr></thead>
+      <tbody id="food-body"></tbody>
+      <tfoot id="food-foot"></tfoot>
+    </table></div>
+
+    <h2 class="food-diet-title">Dietary requirements and allergies</h2>
+    <p class="muted small">Confidential. For preparing and serving food safely only.</p>
+    <div id="food-diet"></div>
+  </section>
+</main>
+<script type="module" src="/assets/food-live.js"></script>
+</body>
+</html>

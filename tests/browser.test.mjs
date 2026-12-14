@@ -441,6 +441,14 @@ await step("on the day: the welcome QR puts people on the desk screen, and one c
   assert.match(live, /Botheredness[\s\S]*Hywel Roberts/);
   assert.match(live, /people booked/);
   if (shots) await outsiderFire.screenshot({ path: `${shots}/05i-live-bookings.png`, fullPage: true });
+  // Live food orders, from /food.
+  await outsiderFire.goto(BASE + "/food");
+  await outsiderFire.waitForSelector("#food-body tr");
+  const food = await outsiderFire.textContent("#food-main");
+  assert.match(food, /Hot meals[\s\S]*Quorn Sausage Casserole/);
+  assert.match(food, /meals to prepare/);
+  assert.match(food, /Mild lactose intolerance/);
+  if (shots) await outsiderFire.screenshot({ path: `${shots}/05j-live-food.png`, fullPage: true });
   await outsiderFire.close();
   // The arrivals list is for administrators only.
   assert.equal((await fetch(BASE + "/api/arrivals")).status, 401);
