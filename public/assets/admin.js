@@ -27,11 +27,11 @@ async function api(path,opts={}){
 function showLogin(){$('#login-view').classList.remove('hidden');$('#admin-view').classList.add('hidden')}
 function showAdmin(){$('#login-view').classList.add('hidden');$('#admin-view').classList.remove('hidden')}
 async function boot(){
-  try{await api('session');showAdmin();await refresh()}catch{showLogin()}
+  try{await api('session');showAdmin();await refresh();showCatererLink()}catch{showLogin()}
 }
 $('#login-form').addEventListener('submit',async e=>{
   e.preventDefault();const lf=e.currentTarget, btn=lf.querySelector('button');btn.disabled=true;
-  try{await api('login',{method:'POST',body:JSON.stringify({password:lf.password.value})});$('#login-message').innerHTML='';lf.reset();showAdmin();await refresh()}
+  try{await api('login',{method:'POST',body:JSON.stringify({password:lf.password.value})});$('#login-message').innerHTML='';lf.reset();showAdmin();await refresh();showCatererLink()}
   catch(err){$('#login-message').innerHTML=`<p class="notice error">${escapeHtml(err.message)}</p>`}
   finally{btn.disabled=false}
 });
@@ -241,6 +241,27 @@ function renderCatering(){
     <div class="table-wrap"><table class="compact"><thead><tr><th>Food choice</th><th>Number</th></tr></thead><tbody>${rows.map(([k,v])=>`<tr><td>${escapeHtml(k)}</td><td><strong>${v}</strong></td></tr>`).join('')}</tbody></table></div>
     ${dietary.length?`<h3>Dietary requirements and allergies</h3><div class="table-wrap"><table class="compact"><thead><tr><th>Name</th><th>School or team</th><th>Food choice</th><th>Details</th></tr></thead><tbody>${dietary.map(b=>`<tr><td>${escapeHtml(b.firstName)} ${escapeHtml(b.lastName)}</td><td>${escapeHtml(b.organisation)}</td><td>${escapeHtml(b.foodChoice||'')}</td><td>${escapeHtml(b.dietary)}</td></tr>`).join('')}</tbody></table></div>`:''}`;
 }
+
+// ---------- Caterer's private link ----------
+async function showCatererLink(replace){
+  try{
+    const r=replace===undefined?await api('catering-link'):await api('catering-link',{method:'POST',body:JSON.stringify({replace})});
+    const link=r.code?`${location.origin}/food/?code=${r.code}`:'';
+    $('#caterer-link').value=link||'No link yet. Press Create the link.';
+    $('#copy-caterer-link').disabled=!link;$('#open-caterer-link').classList.toggle('hidden',!link);$('#open-caterer-link').href=link||'#';
+    $('#new-caterer-link').textContent=link?'Replace the link':'Create the link';
+    if(replace!==undefined)message(replace?'New caterer link made. The old one no longer works.':'Caterer link created.');
+  }catch(err){message(err.message,'notice error')}
+}
+$('#new-caterer-link').addEventListener('click',()=>{
+  const has=!$('#copy-caterer-link').disabled;
+  if(!has){showCatererLink(false);return}
+  if(confirm('Make a new caterer link? The old link will stop working, so send the new one to the caterer.'))showCatererLink(true);
+});
+$('#copy-caterer-link').addEventListener('click',async()=>{
+  try{await navigator.clipboard.writeText($('#caterer-link').value);message('Caterer link copied.')}
+  catch{$('#caterer-link').select();message('Press Ctrl+C (or Cmd+C on a Mac) to copy the selected link.','notice warn')}
+});
 
 // ---------- Printable caterer's order ----------
 // One document for the caterer: totals for each food choice, everyone with

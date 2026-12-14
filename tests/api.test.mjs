@@ -705,6 +705,24 @@ await test("the structure of the day follows the rounds, so nobody is in two pla
   assert.ok(u.agendaClashes(clash).some(c => c.second.title === "Photo call" || c.first.title === "Photo call"));
 });
 
+await test("live food orders need the caterer's private link or an admin, and never send email addresses", async () => {
+  assert.equal((await call("food-orders")).status, 403);
+  assert.equal((await call("food-orders?code=nottherightcode")).status, 403);
+  assert.equal((await call("catering-link")).status, 401);
+  assert.equal((await call("catering-link", { method: "POST", body: {} })).status, 401);
+  const code = (await call("catering-link", { method: "POST", auth: true, body: {} })).data.code;
+  assert.match(code, /^[A-Za-z0-9]{32,}$/);
+  const ok = await call("food-orders?code=" + code);
+  assert.equal(ok.status, 200);
+  assert.ok(ok.data.total > 0 && Array.isArray(ok.data.choices));
+  assert.ok(!JSON.stringify(ok.data).includes("@"), "no email addresses");
+  assert.ok(!JSON.stringify((await call("public-data")).data).includes(code), "the code is never public");
+  const fresh = (await call("catering-link", { method: "POST", auth: true, body: { replace: true } })).data.code;
+  assert.notEqual(fresh, code);
+  assert.equal((await call("food-orders?code=" + code)).status, 403);
+  assert.equal((await call("food-orders", { auth: true })).status, 200);
+});
+
 server.kill(); msMock.close();
 console.log(`\n${passed} passed, ${failed} failed`);
 process.exit(failed ? 1 : 0);

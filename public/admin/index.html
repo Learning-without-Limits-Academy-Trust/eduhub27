@@ -11,7 +11,7 @@
 
 <div id="admin-view" class="admin-wrap hidden">
 <aside class="sidebar"><img src="/assets/lwlat-logo.png" alt=""><div class="side-nav">
-<button class="active" data-view="overview">Overview</button><button data-view="courses">Professional Learning</button><button data-view="eduhub">EduHub 2027</button><button data-view="programme">EduHub sessions</button><button data-view="bookings">Bookings</button><a class="side-fire" href="/admin/fire/">Fire register</a><a class="side-live" href="/admin/live/">Live session bookings</a><a class="side-live" href="/admin/food/">Live food orders</a><button id="logout">Sign out</button>
+<button class="active" data-view="overview">Overview</button><button data-view="courses">Professional Learning</button><button data-view="eduhub">EduHub 2027</button><button data-view="programme">EduHub sessions</button><button data-view="bookings">Bookings</button><a class="side-fire" href="/admin/fire/">Fire register</a><a class="side-live" href="/admin/live/">Live session bookings</a><a class="side-live" href="/food/">Live food orders</a><button id="logout">Sign out</button>
 </div></aside>
 <main class="admin-main">
 <div class="admin-top"><div><div class="eyebrow teal">Learning Hub administration</div><h1 id="view-title">Overview</h1></div><a class="button secondary" href="/" target="_blank" rel="noopener">View live public site</a></div>
@@ -111,6 +111,12 @@
 <div class="panel">
   <div class="section-head"><div><h2>Catering summary</h2><p class="muted">Confirmed EduHub places only. Waiting-list and cancelled bookings are not counted.</p></div>
   <div class="admin-form-actions"><button type="button" class="button" id="print-order">Print caterer's order</button><a class="button secondary" href="/api/export-bookings?item=eduhub&amp;view=catering">Download caterer's list (CSV)</a></div></div>
+  <div class="caterer-link">
+    <label for="caterer-link"><strong>Caterer's private link to live food orders</strong></label>
+    <div class="speaker-link-box"><input id="caterer-link" readonly value=""><button type="button" class="button secondary small-button" id="copy-caterer-link">Copy link</button><a class="button secondary small-button hidden" id="open-caterer-link" href="#" target="_blank" rel="noopener">Open</a></div>
+    <span class="field-help">Opens the live food orders page, including names with dietary and allergy details, with no password. Send it only to the caterer. Replacing the link stops the old one working.</span>
+    <div class="admin-form-actions"><button type="button" class="button secondary small-button" id="new-caterer-link">Create the link</button></div>
+  </div>
   <div id="catering-summary"></div>
 </div>
 </section>

@@ -441,15 +441,31 @@ await step("on the day: the welcome QR puts people on the desk screen, and one c
   assert.match(live, /Botheredness[\s\S]*Hywel Roberts/);
   assert.match(live, /people booked/);
   if (shots) await outsiderFire.screenshot({ path: `${shots}/05i-live-bookings.png`, fullPage: true });
-  // Live food orders, from /food.
-  await outsiderFire.goto(BASE + "/food");
-  await outsiderFire.waitForSelector("#food-body tr");
-  const food = await outsiderFire.textContent("#food-main");
+  await outsiderFire.close();
+  // Live food orders: the caterer opens a private link with no password; without it, nothing shows.
+  const caterer = await (await browser.newContext()).newPage();
+  await caterer.goto(BASE + "/food/");
+  await caterer.waitForSelector("#food-denied:not(.hidden)");
+  assert.ok(await caterer.isHidden("#food-main"));
+  await caterer.goto(BASE + "/food/?code=wrongwrongwrong");
+  await caterer.waitForSelector("#food-denied:not(.hidden)");
+  assert.match(await caterer.textContent("#food-denied"), /not valid/);
+  const admin = await context.newPage();
+  await admin.goto(BASE + "/admin/"); await admin.waitForSelector("#admin-view:not(.hidden)");
+  await admin.click("[data-view=eduhub]");
+  await admin.click("#new-caterer-link");
+  await admin.waitForFunction(() => document.querySelector("#caterer-link").value.includes("/food/?code="));
+  const catererLink = await admin.inputValue("#caterer-link");
+  await admin.close();
+  await caterer.goto(catererLink.replace(/^https?:\/\/[^/]+/, BASE));
+  await caterer.waitForSelector("#food-body tr");
+  const food = await caterer.textContent("#food-main");
   assert.match(food, /Hot meals[\s\S]*Quorn Sausage Casserole/);
   assert.match(food, /meals to prepare/);
   assert.match(food, /Mild lactose intolerance/);
-  if (shots) await outsiderFire.screenshot({ path: `${shots}/05j-live-food.png`, fullPage: true });
-  await outsiderFire.close();
+  assert.doesNotMatch(await caterer.content(), /@lwlat\.org\.uk/); // no email addresses reach the caterer
+  if (shots) await caterer.screenshot({ path: `${shots}/05j-live-food.png`, fullPage: true });
+  await caterer.close();
   // The arrivals list is for administrators only.
   assert.equal((await fetch(BASE + "/api/arrivals")).status, 401);
 });

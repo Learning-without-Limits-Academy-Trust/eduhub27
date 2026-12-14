@@ -1,5 +1,11 @@
 # Changelog
 
+## Version 6.13: caterer's private link to live food orders
+
+### Changed
+- **Live food orders** moved to `/food/` and opens with the caterer's private link, with no admin password. Without a valid link it shows nothing; signed-in admins can still open it. The page receives only what the caterer needs: meal counts, allergens, and for dietary needs the name, school, food choice and details. No email addresses or booking references.
+- **Caterer's private link** in admin (EduHub 2027, Catering summary): create it, copy it, open it, or replace it, which stops the old link working at once. The code is stored apart from the event record, so it can never appear in public data.
+
 ## Version 6.12: live food orders
 
 ### New

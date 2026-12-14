@@ -18,15 +18,19 @@
       <p class="live-printed" id="food-printed"></p>
     </div>
     <button type="button" class="button small-button live-noprint" id="food-print">Print or save as PDF</button>
-    <a class="button secondary small-button live-noprint" href="/admin/">Back to admin</a>
   </header>
 
-  <form id="food-signin" class="panel quick-signin hidden" autocomplete="on">
-    <label for="food-password"><strong>Admin password</strong></label>
-    <input id="food-password" type="password" autocomplete="current-password" required>
-    <button class="button" type="submit">Show food orders</button>
-    <p class="muted small" id="food-signin-msg">You stay signed in on this device for 12 hours.</p>
-  </form>
+  <div id="food-denied" class="panel hidden">
+    <p id="food-denied-text"><strong>Please use the link you were sent.</strong></p>
+    <details><summary>Event organisers: sign in instead</summary>
+      <form id="food-signin" class="quick-signin" autocomplete="on">
+        <label for="food-password"><strong>Admin password</strong></label>
+        <input id="food-password" type="password" autocomplete="current-password" required>
+        <button class="button" type="submit">Show food orders</button>
+        <p class="muted small" id="food-signin-msg"></p>
+      </form>
+    </details>
+  </div>
 
   <section id="food-main" class="hidden">
     <div class="live-totals" id="food-totals"></div>

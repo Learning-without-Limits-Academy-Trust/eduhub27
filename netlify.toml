@@ -16,8 +16,8 @@
   status = 301
 
 [[redirects]]
-  from = "/food"
-  to = "/admin/food/"
+  from = "/admin/food/*"
+  to = "/food/"
   status = 301
 
 [[redirects]]
@@ -60,6 +60,13 @@
   for = "/eduhub/find/*"
   [headers.values]
     X-Robots-Tag = "noindex, nofollow"
+    Cache-Control = "no-store"
+
+[[headers]]
+  for = "/food/*"
+  [headers.values]
+    X-Robots-Tag = "noindex, nofollow"
+    Referrer-Policy = "no-referrer"
     Cache-Control = "no-store"
 
 [[headers]]
