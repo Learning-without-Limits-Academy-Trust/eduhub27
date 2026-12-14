@@ -6,6 +6,11 @@
 <meta name="robots" content="noindex,nofollow">
 <title>Fire register | EduHub 2027</title>
 <link rel="stylesheet" href="/assets/site.css">
+<link rel="manifest" href="/admin/fire/manifest.webmanifest">
+<link rel="apple-touch-icon" href="/assets/fire-icon-180.png">
+<meta name="theme-color" content="#CE153F">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Fire register">
 </head>
 <body class="admin-page fire-page">
 <main class="fire-wrap">
@@ -17,7 +22,12 @@
     <a class="button secondary small-button fire-noprint" href="/admin/">Back to admin</a>
   </header>
 
-  <div id="fire-signin" class="notice error hidden">Please <a href="/admin/">sign in to admin</a> on this device first, then come back to this page.</div>
+  <form id="fire-signin" class="panel quick-signin hidden" autocomplete="on">
+    <label for="fire-password"><strong>Admin password</strong></label>
+    <input id="fire-password" type="password" autocomplete="current-password" required>
+    <button class="button danger" type="submit">Open the fire register</button>
+    <p class="muted small" id="fire-signin-msg">You stay signed in on this device for 12 hours.</p>
+  </form>
   <div id="fire-offline" class="notice warn hidden fire-noprint">No connection. Showing the register as it was at the time above. Ticks still work.</div>
 
   <section id="fire-main" class="hidden">

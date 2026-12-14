@@ -51,3 +51,14 @@ Open **Fire register** from admin (Overview, Registration on the day) or from th
 - It refreshes every 30 seconds while there is a connection. If the connection drops, it keeps showing the last list, and ticks still work. Ticks are kept on that device, so a page reload does not lose them.
 - **Before an alarm:** open the fire register on each fire marshal's phone once registration has closed, so it is already loaded. You can also press **Print** for a paper copy.
 - It does not include anyone who arrived without checking in, caterers, venue staff or other visitors. Use the venue's own signing-in book for those.
+
+### Getting to the fire register quickly
+
+- **Short address:** eduhub27.netlify.app/fire. It works on any phone; whoever opens it signs in with the admin password on that page, and stays signed in for 12 hours.
+- **QR code:** `docs/print/fire-register-qr.png` opens the same address. Put it on the fire marshals' lanyards or the back of their badges. Keep it off public notices, although the page still asks for the password.
+- **Home-screen icon:** open the fire register on the marshal's phone, then on iPhone tap Share, then **Add to Home Screen**; on Android tap the menu, then **Add to Home screen**. A red "Fire register" icon appears.
+- The red **Fire register** link is also at the top of the admin menu and on the check-in desk.
+
+## Live session bookings
+
+eduhub27.netlify.app/live (admin password) shows confirmed bookings for every workshop in every round, with each session's limit, a bar, and whether it is open, nearly full, full or closed. It refreshes every 20 seconds and shows +1, +2 and so on for bookings made since the page was opened. Sort by most booked, speaker name or workshop title.

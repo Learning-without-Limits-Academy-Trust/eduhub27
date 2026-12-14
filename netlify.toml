@@ -11,6 +11,16 @@
   status = 200
 
 [[redirects]]
+  from = "/fire"
+  to = "/admin/fire/"
+  status = 301
+
+[[redirects]]
+  from = "/live"
+  to = "/admin/live/"
+  status = 301
+
+[[redirects]]
   from = "/admin"
   to = "/admin/"
   status = 301

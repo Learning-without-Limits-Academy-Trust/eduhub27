@@ -20,7 +20,7 @@ const fmt = t => t ? new Date(t).toLocaleTimeString('en-GB', { hour: '2-digit', 
 async function refresh(){
   try{
     const res = await fetch('/api/admin-data', { cache: 'no-store' });
-    if(res.status === 401){ $('#fire-signin').classList.remove('hidden'); $('#fire-main').classList.add('hidden'); $('#fire-updated').textContent = ''; return; }
+    if(res.status === 401){ $('#fire-signin').classList.remove('hidden'); $('#fire-main').classList.add('hidden'); $('#fire-updated').textContent = ''; $('#fire-password').focus(); return; }
     if(!res.ok) throw new Error();
     const data = await res.json();
     people = (data.bookings || [])
@@ -78,6 +78,12 @@ $('#fire-search').addEventListener('input', render);
 $('#fire-hide-done').addEventListener('change', render);
 $('#fire-group').addEventListener('click', () => { grouped = !grouped; try{ localStorage.setItem('fire-grouped', grouped ? 'yes' : 'no'); }catch{} render(); });
 $('#fire-print').addEventListener('click', () => window.print());
+$('#fire-signin').addEventListener('submit', async e => {
+  e.preventDefault();
+  const res = await fetch('/api/login', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ password: $('#fire-password').value }) }).catch(() => null);
+  if(res && res.ok){ $('#fire-password').value = ''; $('#fire-signin').classList.add('hidden'); refresh(); }
+  else $('#fire-signin-msg').textContent = res ? ((await res.json().catch(() => ({}))).error || 'That password is not right.') : 'No connection. Please try again.';
+});
 $('#fire-reset').addEventListener('click', () => { if(confirm('Clear every tick on this device?')){ ticks = {}; save(TICKS, ticks); render(); } });
 
 refresh();

@@ -1,5 +1,11 @@
 # Changelog
 
+## Version 6.9: quick fire register and live session bookings
+
+### New
+- **Quick access to the fire register:** the short address `/fire`, a sign-in box on the fire register itself (no need to go through admin first), a red home-screen icon when added to a phone's home screen, a QR code (`docs/print/fire-register-qr.png`), and a red **Fire register** link at the top of the admin menu.
+- **Live session bookings** (`/live`, admin only): every workshop and round with confirmed bookings against its limit, a bar, and its state (open, nearly full, full, closed), totals, and +1, +2 for bookings made since the page was opened. Refreshes every 20 seconds.
+
 ## Version 6.8: fire register
 
 ### New

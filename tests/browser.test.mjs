@@ -424,10 +424,23 @@ await step("on the day: the welcome QR puts people on the desk screen, and one c
   await fire.reload(); await fire.waitForSelector(".fire-row.is-done");
   await snap("05h-fire-register", fire);
   await fire.close();
+  // The short address /fire opens it, and a fire marshal can sign in right there.
   const outsiderFire = await (await browser.newContext()).newPage();
-  await outsiderFire.goto(BASE + "/admin/fire/");
+  await outsiderFire.goto(BASE + "/fire");
+  assert.match(outsiderFire.url(), /\/admin\/fire\/$/);
   await outsiderFire.waitForSelector("#fire-signin:not(.hidden)");
   assert.ok(await outsiderFire.isHidden("#fire-main"));
+  await outsiderFire.fill("#fire-password", "local-admin-password");
+  await outsiderFire.click("#fire-signin button");
+  await outsiderFire.waitForSelector(".fire-row");
+  assert.match(await outsiderFire.textContent("#fire-list"), /Taylor, Alex/);
+  // Live session bookings, from /live.
+  await outsiderFire.goto(BASE + "/live");
+  await outsiderFire.waitForSelector("#live-body tr");
+  const live = await outsiderFire.textContent("#live-main");
+  assert.match(live, /Botheredness[\s\S]*Hywel Roberts/);
+  assert.match(live, /people booked/);
+  if (shots) await outsiderFire.screenshot({ path: `${shots}/05i-live-bookings.png`, fullPage: true });
   await outsiderFire.close();
   // The arrivals list is for administrators only.
   assert.equal((await fetch(BASE + "/api/arrivals")).status, 401);

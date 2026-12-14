@@ -906,3 +906,35 @@ body.immersive .speaker-hero .hero-actions{margin:18px 0 6px}
   .fire-rows{gap:0}
   .fire-count div{box-shadow:none;border:1px solid #999}
 }
+.quick-signin{display:grid;gap:10px;max-width:420px}
+.quick-signin input{font-size:1.2rem;padding:14px}
+.side-nav a{display:block;padding:12px 21px;border-radius:10px;color:#fff;font-weight:800;text-decoration:none}
+.side-nav .side-fire{background:var(--red)}
+.side-nav .side-live{background:rgba(255,255,255,.13)}
+
+/* ---------- v6.9: live session bookings ---------- */
+.live-wrap{max-width:1300px;margin:0 auto;padding:20px 16px 60px}
+.live-head{display:flex;align-items:center;gap:18px}
+.live-head h1{margin:0}
+.live-head .button{margin-left:auto}
+.live-totals{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:16px 0}
+.live-totals div{background:#fff;border-radius:16px;padding:14px;box-shadow:0 8px 25px rgba(19,58,60,.07)}
+.live-totals strong{display:block;font-size:2.2rem;line-height:1;color:var(--teal)}
+.live-tools{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-bottom:10px}
+.live-tools select{width:auto}
+.live-table{background:#fff;border-radius:16px;min-width:900px}
+.live-table th{text-transform:none;letter-spacing:0;font-size:.9rem;color:#183033;vertical-align:bottom}
+.live-cell{min-width:120px}
+.live-n{font-size:1.5rem;font-weight:900}
+.live-n small{font-size:.8rem;font-weight:600;color:#617579}
+.live-gain{margin-left:6px;background:#e4f6e8;color:#2e6b38;border-radius:99px;padding:1px 8px;font-weight:800;font-size:.8rem}
+.live-bar{display:block;height:7px;border-radius:9px;background:#e3ecec;margin:5px 0 3px;overflow:hidden}
+.live-bar i{display:block;height:100%;background:var(--teal);border-radius:9px}
+.live-state{font-size:.78rem;font-weight:700;color:#2e6b38}
+.live-cell.is-nearly .live-bar i{background:#d99a00}.live-cell.is-nearly .live-state{color:#8a6100}
+.live-cell.is-full .live-bar i,.live-cell.is-closed .live-bar i{background:var(--red)}
+.live-cell.is-full .live-state,.live-cell.is-closed .live-state{color:var(--red)}
+.live-cell.is-closed{background:#fbeef1}
+.live-none{color:#9aa9ab;font-size:.85rem}
+.live-total{font-weight:900;font-size:1.2rem}
+@media(max-width:700px){.live-totals{grid-template-columns:1fr}}

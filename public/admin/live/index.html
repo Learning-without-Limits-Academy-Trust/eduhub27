@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Live session bookings | EduHub 2027</title>
+<link rel="stylesheet" href="/assets/site.css">
+</head>
+<body class="admin-page live-page">
+<main class="live-wrap">
+  <header class="live-head">
+    <img data-trim src="/assets/Eduhub-logo.png" alt="EduHub 27: Better together" class="desk-logo">
+    <div>
+      <h1>Live session bookings</h1>
+      <p class="muted" id="live-updated">Loading</p>
+    </div>
+    <a class="button secondary small-button" href="/admin/">Back to admin</a>
+  </header>
+
+  <form id="live-signin" class="panel quick-signin hidden" autocomplete="on">
+    <label for="live-password"><strong>Admin password</strong></label>
+    <input id="live-password" type="password" autocomplete="current-password" required>
+    <button class="button" type="submit">Show live bookings</button>
+    <p class="muted small" id="live-signin-msg">You stay signed in on this device for 12 hours.</p>
+  </form>
+
+  <section id="live-main" class="hidden">
+    <div class="live-totals" id="live-totals"></div>
+    <div class="live-tools">
+      <label for="live-sort">Sort by</label>
+      <select id="live-sort">
+        <option value="booked">Most booked</option>
+        <option value="speaker">Speaker name</option>
+        <option value="title">Workshop title</option>
+      </select>
+      <span class="muted small">Refreshes every 20 seconds. New bookings since you opened this page show as +1, +2 and so on.</span>
+    </div>
+    <div class="table-wrap"><table class="live-table">
+      <thead id="live-thead"></thead>
+      <tbody id="live-body"></tbody>
+    </table></div>
+  </section>
+</main>
+<script type="module" src="/assets/live.js"></script>
+</body>
+</html>
