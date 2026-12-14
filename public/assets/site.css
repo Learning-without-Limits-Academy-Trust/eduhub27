@@ -976,3 +976,20 @@ body.immersive .speaker-hero .hero-actions{margin:18px 0 6px}
 .keep-open{margin:10px 0 16px;padding:12px 14px;border:1px solid #f1d58a;border-radius:12px;background:#fffaf0}
 .keep-open-list{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:2px 16px;margin:8px 0 12px}
 @media print{ body[data-badge="100mm62mm"] .badge{width:100mm;height:62mm} }
+@media print{ body[data-badge="85mm62mm"] .badge{width:85mm;height:62mm;padding:3.5mm 4.5mm} body[data-badge="85mm62mm"] .badge-sessions{font-size:7pt} }
+/* v6.11 badge: name, school or role, position, lunch and workshops */
+@media print{
+  .badge-top{display:flex;justify-content:space-between;align-items:flex-start;gap:3mm;margin-bottom:1.5mm}
+  .badge-top .badge-logo{height:11mm;margin:0}
+  .badge-food{font-size:7.5pt;font-weight:700;text-align:right;line-height:1.15;max-width:42mm;border:.3mm solid #00706A;border-radius:1.5mm;padding:.8mm 1.5mm;color:#00524E}
+  .badge-food span{display:block;font-size:5.5pt;letter-spacing:.08em;text-transform:uppercase;color:#636466}
+  .badge-name{font-size:19pt;font-weight:900;line-height:1.02}
+  .badge-position{font-size:8.5pt;color:#455a5d;line-height:1.15}
+  body[data-badge="85mm62mm"] .badge-name{font-size:18pt}
+  body[data-badge="105mm148mm"] .badge-name{font-size:32pt}
+}
+@media print{
+  .badge > .badge-logo{height:11mm;margin:0 0 1.5mm}
+  .badge-food{font-size:8.5pt;font-weight:700;text-align:left;max-width:none;border:0;padding:0;margin-top:1mm;color:#00524E}
+  .badge-food span{display:inline;font-size:8.5pt;letter-spacing:0;text-transform:none;color:#636466}
+}

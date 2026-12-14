@@ -386,9 +386,9 @@ await step("on the day: the welcome QR puts people on the desk screen, and one c
   assert.match(await desk.textContent(".desk-result"), /Alex Taylor[\s\S]*Checked in/);
   await desk.waitForFunction(() => window.__prints === 1);
   const badge = await desk.textContent("#badge");
-  assert.match(badge, /Alex/); assert.match(badge, /Taylor/); assert.match(badge, /Example Primary School/);
+  assert.match(badge, /Alex/); assert.match(badge, /Taylor/); assert.match(badge, /Example Primary School/); assert.match(badge, /Lunch\s*\S/);
   assert.doesNotMatch(badge, /lactose/i);
-  if (shots) { await desk.emulateMedia({ media: "print" }); await desk.pdf({ path: `${shots}/05f-badge.pdf`, width: "90mm", height: "62mm", printBackground: true }); await desk.emulateMedia({ media: "screen" }); }
+  if (shots) { await desk.emulateMedia({ media: "print" }); await desk.pdf({ path: `${shots}/05f-badge.pdf`, width: "85mm", height: "62mm", printBackground: true }); await desk.emulateMedia({ media: "screen" }); }
   await desk.waitForFunction(() => /Nobody waiting yet/.test(document.querySelector("#arrivals").textContent), null, { timeout: 10000 });
   // Signing in again on the phone after being checked in at the desk causes no problem:
   // the phone says they are already checked in, and they do not reappear on the desk.

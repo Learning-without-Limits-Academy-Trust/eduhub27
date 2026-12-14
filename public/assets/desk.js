@@ -35,21 +35,27 @@ function parseTicket(text){
 
 const show = (kind, html) => { $('#desk-result').innerHTML = `<div class="desk-result ${kind}">${html}</div>`; };
 
+// Second line of the badge: school and job title, or governor, trustee or speaker.
 function whereFrom(t){
-  if(t.role === 'speaker') return t.leading ? `Speaker: ${t.leading}` : 'Speaker';
+  if(t.role === 'speaker') return 'Speaker';
   if(t.role === 'trustee') return 'Trustee';
   if(t.role === 'governor') return t.organisation ? `Governor, ${t.organisation}` : 'Governor';
   return t.organisation || '';
 }
+const positionOf = t => t.role === 'speaker' ? (t.leading || '') : t.role === 'staff' ? (t.jobTitle || '') : '';
 
 function badgeHtml(t){
   const sessions = (t.sessions || []).filter(x => x.title);
+  // Times only, as the round names differ between primary and secondary.
+  const time = x => (String(x.time).match(/\d\d:\d\d/) || [''])[0];
+  const position = positionOf(t);
   return `<div class="badge">
     <img class="badge-logo" src="${document.querySelector('.desk-logo').src}" alt="">
-    <div class="badge-first">${esc(t.firstName)}</div>
-    <div class="badge-last">${esc(t.lastName)}</div>
+    <div class="badge-name">${esc(t.firstName)} ${esc(t.lastName)}</div>
     <div class="badge-where">${esc(whereFrom(t))}</div>
-    ${sessions.length ? `<ul class="badge-sessions">${sessions.map(x => `<li><strong>${esc(x.time)}</strong> ${esc(x.title)}${x.room ? `, ${esc(x.room)}` : ''}</li>`).join('')}</ul>` : ''}
+    ${position ? `<div class="badge-position">${esc(position)}</div>` : ''}
+    ${t.foodChoice ? `<div class="badge-food"><span>Lunch:</span> ${esc(t.foodChoice)}</div>` : ''}
+    ${sessions.length ? `<ul class="badge-sessions">${sessions.map(x => `<li><strong>${esc(time(x))}</strong> ${esc(x.title)}${x.room ? `, ${esc(x.room)}` : ''}</li>`).join('')}</ul>` : ''}
   </div>`;
 }
 

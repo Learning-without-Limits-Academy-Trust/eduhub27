@@ -1,5 +1,11 @@
 # Changelog
 
+## Version 6.11: name badges for the Brother QL-800
+
+### Changed
+- **Badge contents,** in this order: the EduHub 27 logo, the person's name, their school (or Governor and school, Trustee or Speaker), their job title or the session a speaker is leading, their lunch choice, and their workshops with times and rooms. Never allergy or accessibility details.
+- **Badge size:** a new **85 × 62 mm** size for Brother 62 mm continuous rolls, cut at 8.5 cm. It is now the first choice under Badge settings. A 100 × 62 mm size for Brother DK-11202 labels is also available.
+
 ## Version 6.10: keep only some workshops open
 
 ### New
