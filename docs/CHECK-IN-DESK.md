@@ -62,3 +62,24 @@ Open **Fire register** from admin (Overview, Registration on the day) or from th
 ## Live session bookings
 
 eduhub27.netlify.app/live (admin password) shows confirmed bookings for every workshop in every round, with each session's limit, a bar, and whether it is open, nearly full, full or closed. It refreshes every 20 seconds and shows +1, +2 and so on for bookings made since the page was opened. Sort by most booked, speaker name or workshop title.
+
+
+## Tested set-up (December 2026): Brother QL-800 and Microsoft Edge
+
+This combination was tested and prints badges automatically.
+
+**Printer**
+- Roll: **DK-22205**, 62 mm continuous paper.
+- **Editor Lite** off (hold its button until the green light goes out).
+- Windows: QL-800 set as the default printer, with "Let Windows manage my default printer" turned off.
+- Printing preferences: Paper Size **62mm** (the continuous option, not a size with two measurements such as 62mm x 100mm), Length **85 mm**, Landscape. Choosing a die-cut size on a continuous roll puts the printer into "Error state".
+- Check-in desk, Badge settings: **85 × 62 mm**, and "Print a badge automatically" ticked.
+
+**Edge**
+1. Edge Settings, System and performance: turn off **Startup boost** and **Continue running background extensions and apps when Microsoft Edge is closed**.
+2. Do one normal print to the QL-800 with the 62mm size, so Edge remembers the printer.
+3. Desktop shortcut, Target: `"C:\Program Files (x86)\Microsoft\Edge\Application\msedge.exe" --kiosk-printing https://eduhub27.netlify.app/admin/desk/`
+4. Close Edge completely (Task Manager, End task on every Microsoft Edge entry), then open it only from the shortcut.
+5. Check: edge://version, Command line, must include `--kiosk-printing`. If it shows `--no-startup-window` instead, Edge was already running: end it in Task Manager and use the shortcut again.
+
+**On the day:** start the laptop, open the desk from the shortcut before anything else, and use that window for everything. A 62 mm × 30.48 m DK-22205 roll gives about 350 badges at 85 mm; keep spares at each desk.
