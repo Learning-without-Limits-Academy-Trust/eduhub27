@@ -798,8 +798,28 @@ document.addEventListener('click',e=>{
     saveClosed([...new Set([...(data.eduhub.closedSessions||[]),...busy.map(x=>x.id)])],`${busy.length} session${busy.length===1?'':'s'} closed to new bookings.`);
   }
 });
+function renderKeepOpen(){
+  const box=$('#keep-open-list'); if(!box) return;
+  const ticked=new Set($$('[data-keep]',box).filter(i=>i.checked).map(i=>i.dataset.keep));
+  box.innerHTML=(data.eduhub.workshops||[]).filter(w=>!w.inviteOnly).map(w=>`<label class="check-label"><input type="checkbox" data-keep="${escapeHtml(w.id)}" ${ticked.has(w.id)?'checked':''}> ${escapeHtml(w.title)}${w.speakerName?` <span class="muted">(${escapeHtml(w.speakerName)})</span>`:''}</label>`).join('');
+}
+document.addEventListener('click',e=>{
+  if(e.target.closest('#keep-open-go')){
+    const keep=new Set($$('#keep-open-list [data-keep]').filter(i=>i.checked).map(i=>i.dataset.keep));
+    if(!keep.size){message('Tick at least one workshop to keep open.','notice error');return}
+    const invite=new Set((data.eduhub.workshops||[]).filter(w=>w.inviteOnly).map(w=>w.id));
+    const toClose=(data.eduhub.sessions||[]).filter(x=>!keep.has(x.workshopId)&&!invite.has(x.workshopId)).map(x=>x.id);
+    const names=(data.eduhub.workshops||[]).filter(w=>keep.has(w.id)).map(w=>w.title);
+    if(!confirm(`Keep only these open?\n\n${names.join('\n')}\n\nEvery session of every other workshop (${toClose.length} sessions) will close to new bookings. People already booked keep their places.`))return;
+    saveClosed([...new Set(toClose)],`Done. Only ${names.join(' and ')} ${names.length===1?'is':'are'} open for new bookings.`);
+  }
+  if(e.target.closest('#reopen-all')){
+    if(confirm('Reopen every workshop session? Sessions that have reached their limit stay full.'))saveClosed([],'Every session reopened.');
+  }
+});
 function renderSessionSummary(){
   renderClashes();
+  renderKeepOpen();
   const sessions=data.eduhub.sessions||[];
   if(!sessions.length){$('#session-summary').innerHTML='<p class="muted">No workshops yet.</p>';return}
   const count=id=>data.bookings.filter(b=>b.itemId===EDUHUB_ID&&statusOf(b)==='booked'&&(b.sessionIds||[]).includes(id)).length;

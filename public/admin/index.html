@@ -189,6 +189,11 @@
   <h2>Workshop numbers</h2>
   <div class="busy-tools"><label for="busy-limit">Close every session with</label><input id="busy-limit" type="number" min="1" max="999" value="15"><span>or more bookings</span><button type="button" class="button small-button" id="close-busy">Close busy sessions</button></div>
   <p class="muted small">Closed sessions show as full on the booking form. People already booked keep their places. Use Reopen to open a session again.</p>
+  <details class="keep-open"><summary><strong>Keep only some workshops open</strong></summary>
+    <p class="muted small">Tick the workshops that should stay open. Every session of every other workshop closes to new bookings. Invitation-only workshops are not affected.</p>
+    <div id="keep-open-list" class="keep-open-list"></div>
+    <div class="admin-form-actions"><button type="button" class="button danger" id="keep-open-go">Close all other workshops</button><button type="button" class="button secondary" id="reopen-all">Reopen every session</button></div>
+  </details>
   <p class="muted">Confirmed EduHub places only. Download a register for each workshop in each round. Registers include dietary and accessibility needs for the workshop leader.</p>
   <div id="session-summary"></div>
 </div>

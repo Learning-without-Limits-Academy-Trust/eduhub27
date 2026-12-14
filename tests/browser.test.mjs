@@ -614,6 +614,22 @@ await step("Professional Learning: create, publish and book a course", async () 
   assert.match(await staffPage.textContent(".success-panel"), /PL-[A-Z2-9]{6}/);
 });
 
+await step("admin keeps only two workshops open, then reopens everything", async () => {
+  await page.goto(BASE + "/admin/");
+  await page.waitForSelector("#admin-view:not(.hidden)");
+  await page.click("[data-view=programme]");
+  await page.click(".keep-open summary");
+  await page.locator("#keep-open-list label", { hasText: "Developing Curious Schools" }).locator("input").check();
+  await page.locator("#keep-open-list label", { hasText: "The Without Limits Lab" }).locator("input").check();
+  await page.click("#keep-open-go");
+  await page.waitForFunction(() => document.querySelector("#admin-message").textContent.includes("Only Developing Curious Schools and The Without Limits Lab"));
+  const pub = await page.evaluate(() => fetch("/api/public-data").then(r => r.json()));
+  const open = [...new Set(pub.eduhub.sessions.filter(x => x.placesLeft !== 0).map(x => x.title))];
+  assert.deepEqual(open.sort(), ["Developing Curious Schools", "The Without Limits Lab: design your year ahead"]);
+  await page.click("#reopen-all");
+  await page.waitForFunction(() => document.querySelector("#admin-message").textContent.includes("Every session reopened"));
+});
+
 await step("mobile layout has no sideways scrolling", async () => {
   const mobile = await browser.newPage({ viewport: { width: 375, height: 800 } });
   for (const url of ["/", "/eduhub/", "/eduhub/?preview=1"]) {

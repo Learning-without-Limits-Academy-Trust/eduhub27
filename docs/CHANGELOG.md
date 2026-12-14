@@ -1,5 +1,10 @@
 # Changelog
 
+## Version 6.10: keep only some workshops open
+
+### New
+- **Keep only some workshops open** (EduHub sessions, Workshop numbers). Tick the workshops that should stay open and press **Close all other workshops**: every session of every other workshop closes to new bookings in one step. Invitation-only workshops are not affected. **Reopen every session** undoes it. People already booked keep their places.
+
 ## Version 6.9.1: printable live session bookings
 
 ### New

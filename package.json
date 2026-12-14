@@ -1,6 +1,6 @@
 {
   "name": "lwlat-learning-hub",
-  "version": "6.9.1",
+  "version": "6.10.0",
   "private": true,
   "type": "module",
   "dependencies": {

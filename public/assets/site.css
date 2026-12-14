@@ -973,3 +973,5 @@ body.immersive .speaker-hero .hero-actions{margin:18px 0 6px}
   .live-totals div{display:flex;align-items:baseline;gap:6px;padding:4px 10px}
   .live-totals strong{font-size:12pt;display:inline}
 }
+.keep-open{margin:10px 0 16px;padding:12px 14px;border:1px solid #f1d58a;border-radius:12px;background:#fffaf0}
+.keep-open-list{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:2px 16px;margin:8px 0 12px}
