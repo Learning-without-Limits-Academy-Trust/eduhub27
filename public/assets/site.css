@@ -1013,3 +1013,5 @@ body.immersive .speaker-hero .hero-actions{margin:18px 0 6px}
 .badge-area{display:inline-flex;align-items:baseline;gap:2mm;align-self:flex-start;margin-top:1.5mm;padding:1mm 3mm;border-radius:1.5mm;background:#111;color:#fff;font-size:13pt;font-weight:900;text-transform:uppercase;letter-spacing:.04em;line-height:1.05;-webkit-print-color-adjust:exact;print-color-adjust:exact}
 .badge-area span{font-size:8.5pt;font-weight:700;text-transform:none;letter-spacing:0}
 @media screen{.badge-area-blue{background:#1F6FD1}.badge-area-green{background:#2E9E48}.badge-area-orange{background:#EE7D12}}
+.badge-sess-area{display:inline-block;background:#111;color:#fff;border-radius:.8mm;padding:0 1mm;font-size:.9em;font-weight:900;text-transform:uppercase;letter-spacing:.03em;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+

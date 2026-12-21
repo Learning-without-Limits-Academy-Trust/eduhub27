@@ -42,8 +42,8 @@ function whereFrom(t){
   if(t.role === 'governor') return t.organisation ? `Governor, ${t.organisation}` : 'Governor';
   return t.organisation || '';
 }
-// Which coloured area each speaker works in, worked out from the session they lead.
-// Co-presenters choose the same session, so they get the same area.
+// Which coloured area each workshop is in. Speakers get it from the session they lead
+// (co-presenters choose the same one); delegates get it beside each workshop they booked.
 const SPEAKER_AREAS = [
   [/Effective Communication/i, 'Blue'], [/Give Yourself a Break/i, 'Blue'], [/Positive Psychology/i, 'Blue'],
   [/Hollie/i, 'Blue'], [/Inclusive Leadership/i, 'Blue'],
@@ -51,11 +51,13 @@ const SPEAKER_AREAS = [
   [/Essential Motivation/i, 'Green', 'downstairs'], [/Developing Curious/i, 'Green', 'downstairs'], [/Botheredness/i, 'Green', 'downstairs'],
   [/Under Pressure/i, 'Orange'], [/Sleep Better/i, 'Orange'], [/Breathe Better/i, 'Orange'], [/Things I Love About Food/i, 'Orange']
 ];
-function speakerArea(t){
-  if(t.role !== 'speaker') return null;
-  const hit = SPEAKER_AREAS.find(([re]) => re.test(t.leading || ''));
+function areaFor(text){
+  const hit = SPEAKER_AREAS.find(([re]) => re.test(text || ''));
   return hit ? { colour: hit[1], floor: hit[2] || '' } : null;
 }
+const speakerArea = t => t.role === 'speaker' ? areaFor(t.leading) : null;
+// A small black tag for each workshop on a delegate's badge, e.g. "GREEN upstairs".
+const areaTag = a => a ? `<span class="badge-sess-area badge-area-${a.colour.toLowerCase()}">${esc(a.colour)}${a.floor ? ` ${esc(a.floor)}` : ''}</span> ` : '';
 const positionOf = t => t.role === 'speaker' ? (t.leading || '') : t.role === 'staff' ? (t.jobTitle || '') : '';
 
 function badgeHtml(t){
@@ -71,7 +73,7 @@ function badgeHtml(t){
     ${position ? `<div class="badge-position">${esc(position)}</div>` : ''}
     ${area ? `<div class="badge-area badge-area-${area.colour.toLowerCase()}">${esc(area.colour)} area${area.floor ? `<span>${esc(area.floor)}</span>` : ''}</div>` : ''}
     ${t.foodChoice ? `<div class="badge-food"><span>Lunch:</span> ${esc(t.foodChoice)}</div>` : ''}
-    ${sessions.length ? `<ul class="badge-sessions">${sessions.map(x => `<li><strong>${esc(time(x))}</strong> ${esc(x.title)}${x.room ? `, ${esc(x.room)}` : ''}</li>`).join('')}</ul>` : ''}
+    ${sessions.length ? `<ul class="badge-sessions">${sessions.map(x => `<li><strong>${esc(time(x))}</strong> ${areaTag(areaFor(x.title))}${esc(x.title)}${x.room ? `, ${esc(x.room)}` : ''}</li>`).join('')}</ul>` : ''}
   </div>`;
 }
 

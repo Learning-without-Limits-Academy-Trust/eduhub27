@@ -1,9 +1,10 @@
 # Changelog
 
-## Version 6.14: speaker badges show their area
+## Version 6.14: badges show the coloured area for each workshop
 
 ### Changed
 - **Speaker name badges** now show the coloured area the speaker works in, as a bold black band (for example "GREEN AREA upstairs"). The area comes from the session they chose when booking lunch, so co-presenters get the same area. Blue: Effective Communication, Give Yourself a Break, Positive Psychology, Hollie's Story, Inclusive Leadership. Green, upstairs: The Without Limits Lab. Green, downstairs: Essential Motivation, Developing Curious Schools, Botheredness. Orange: Under Pressure, Sleep Better, Breathe Better, 10 Things I Love About Food. The keynote and "Other" have no area. The list is in `public/assets/desk.js` (SPEAKER_AREAS).
+- **Delegate name badges** show the area beside each workshop they booked, as a small black tag (for example "10:30 GREEN DOWNSTAIRS Developing Curious Schools").
 - **Welcome poster** now fits on a single A4 page.
 
 ## Version 6.13: caterer's private link to live food orders
