@@ -9,18 +9,18 @@
 <style>
 @page{size:A4 portrait;margin:0}
 body{margin:0;background:#fff}
-.poster{box-sizing:border-box;width:210mm;min-height:297mm;margin:0 auto;padding:18mm 16mm;display:flex;flex-direction:column;align-items:center;text-align:center;font-family:"Source Sans 3","Open Sans",Arial,sans-serif;color:#1F1F1F;
+.poster{box-sizing:border-box;width:210mm;height:297mm;overflow:hidden;margin:0 auto;padding:14mm 16mm 12mm;justify-content:center;display:flex;flex-direction:column;align-items:center;text-align:center;font-family:"Source Sans 3","Open Sans",Arial,sans-serif;color:#1F1F1F;
   background:radial-gradient(900px 700px at 15% 5%,#098F88 0%,#00706A 50%,#00524E 100%);-webkit-print-color-adjust:exact;print-color-adjust:exact}
-.poster .card{background:#fff;border-radius:10mm;padding:10mm 12mm 12mm;width:100%;box-sizing:border-box;display:flex;flex-direction:column;align-items:center}
-.poster .logo{width:120mm;max-height:55mm;object-fit:contain}
-.poster h1{font-size:40pt;font-weight:900;margin:6mm 0 2mm;line-height:1}
+.poster .card{background:#fff;border-radius:10mm;padding:8mm 12mm 10mm;width:100%;box-sizing:border-box;display:flex;flex-direction:column;align-items:center}
+.poster .logo{width:110mm;max-height:40mm;object-fit:contain}
+.poster h1{font-size:38pt;font-weight:900;margin:5mm 0 3mm;line-height:1}
 .poster .lede{font-size:17pt;margin:0 0 2mm;max-width:150mm}
-.poster .reassure{display:inline-block;font-size:13pt;font-weight:700;color:#00706A;background:#E6F4F3;border-radius:999px;padding:2mm 6mm;margin:0 0 6mm}
-.poster .qr{width:110mm;height:110mm}
-.poster ol{font-size:15pt;text-align:left;margin:6mm 0 0;padding-left:8mm;line-height:1.5}
-.poster .foot{color:#fff;font-size:14pt;margin-top:8mm}
+.poster .reassure{display:inline-block;font-size:12pt;font-weight:700;color:#00706A;background:#E6F4F3;border-radius:999px;padding:2mm 6mm;margin:1mm 0 4mm}
+.poster .qr{width:100mm;height:100mm}
+.poster ol{font-size:15pt;text-align:left;margin:4mm 0 0;padding-left:8mm;line-height:1.45}
+.poster .foot{color:#fff;font-size:16pt;font-weight:700;margin:7mm 0 0}
 .print-tip{max-width:210mm;margin:12px auto;font-family:Arial,sans-serif}
-@media print{.print-tip{display:none}}
+@media print{.print-tip{display:none}html,body{height:297mm;overflow:hidden}}
 </style>
 </head>
 <body>
