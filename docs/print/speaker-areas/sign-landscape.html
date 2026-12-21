@@ -12,23 +12,28 @@ body{font-family:"Source Sans 3",Arial,sans-serif;position:relative;color:#fff;
 svg.rings{position:absolute;inset:0}
 .logo-win{position:absolute;top:56px;left:90px;background:#fff;border-radius:24px;padding:18px 24px;transform:rotate(-3deg);box-shadow:0 30px 60px rgba(0,30,28,.35)}
 .logo-win img{display:block;height:88px;width:auto}
-.main{position:absolute;left:90px;right:90px;top:110px}
+.main{position:absolute;left:90px;right:90px;top:120px}
 .top{text-align:center}
-.kicker{font-size:36px;font-weight:700;letter-spacing:6px;text-transform:uppercase;color:#ACCE33}
-h1{font-size:104px;font-weight:900;line-height:1;margin-top:6px;letter-spacing:-1px}
-.sub{font-size:34px;font-weight:600;opacity:.9;margin-top:14px}
-.areas{margin-top:62px;display:grid;grid-template-columns:1fr 1fr 1fr;gap:40px;align-items:stretch}
+.kicker{font-size:32px;font-weight:700;letter-spacing:6px;text-transform:uppercase;color:#ACCE33}
+h1{font-size:92px;font-weight:900;line-height:1;margin-top:6px;letter-spacing:-1px}
+.sub{font-size:30px;font-weight:600;opacity:.9;margin-top:14px}
+.areas{margin-top:52px;display:grid;grid-template-columns:1fr 1fr 1fr;gap:40px;align-items:stretch}
 .area{background:#fff;border-radius:34px;overflow:hidden;box-shadow:0 26px 54px rgba(0,30,28,.35);color:#12302E}
-.area .head{display:flex;align-items:center;gap:20px;padding:22px 36px;color:#fff;background:var(--c)}
+.area .head{display:flex;align-items:center;gap:20px;padding:18px 34px;color:#fff;background:var(--c)}
 .area .head .dot{width:50px;height:50px;border-radius:50%;background:#fff;display:grid;place-items:center}
 .area .head .dot i{width:28px;height:28px;border-radius:50%;background:var(--c)}
-.area .head b{font-size:58px;font-weight:900;line-height:1}
+.area .head b{font-size:52px;font-weight:900;line-height:1}
 .blue{--c:#1F6FD1}.green{--c:#2E9E48}.orange{--c:#EE7D12}
 .names{display:grid;gap:14px;padding:30px 36px 34px;font-size:44px;font-weight:700;line-height:1.1}
 .names div::before{content:"";display:inline-block;width:14px;height:14px;border-radius:50%;background:var(--c);margin:0 16px 8px 0;vertical-align:middle}
 .split{display:grid;gap:22px;padding:26px 36px 34px}
 .split h3{display:flex;align-items:center;gap:10px;font-size:26px;font-weight:900;letter-spacing:3px;text-transform:uppercase;color:var(--c);margin-bottom:10px}
 .split .names{padding:0}
+.list{padding:22px 32px 26px;display:grid;gap:12px;align-content:start}
+.row{display:flex;flex-direction:column;gap:5px;font-size:34px;font-weight:700;line-height:1.08}
+.row .n{position:relative;padding-left:27px}.row .n::before{content:"";position:absolute;left:0;top:.42em;width:13px;height:13px;border-radius:50%;background:var(--c)}
+.row .rm{align-self:flex-start;margin-left:27px;background:var(--c);color:#fff;border-radius:10px;padding:2px 11px;font-size:23px;font-weight:900;white-space:nowrap}
+.list h3{font-size:22px;font-weight:900;letter-spacing:3px;text-transform:uppercase;color:var(--c);margin-top:2px}
 </style></head>
 <body>
 <div class="grid"></div>
@@ -43,27 +48,20 @@ h1{font-size:104px;font-weight:900;line-height:1;margin-top:6px;letter-spacing:-
   <div class="top">
     <div class="kicker">Speakers</div>
     <h1>Find your area</h1>
-    <p class="sub">Look for your name, then head to that colour.</p>
+    <p class="sub">Find your name, then head to your room.</p>
   </div>
   <div class="areas">
     <section class="area blue">
       <div class="head"><span class="dot"><i></i></span><b>Blue area</b></div>
-      <div class="names">
-        <div>Kati Taunt</div><div>Linda Neville</div><div>Emily Parker</div><div>Nick Gazzard OBE</div><div>Mandy Coalter</div>
-      </div>
+      <div class="list"><div class="row"><span class="n">Kati Taunt</span><span class="rm">Blue 6 and 7</span></div><div class="row"><span class="n">Linda Neville</span><span class="rm">Blue 1</span></div><div class="row"><span class="n">Fiona Burton and Emily Taylor</span><span class="rm">Blue 2</span></div><div class="row"><span class="n">Nick Gazzard OBE</span><span class="rm">Blue 3</span></div><div class="row"><span class="n">Mandy Coalter</span><span class="rm">Blue 9</span></div></div>
     </section>
     <section class="area green">
       <div class="head"><span class="dot"><i></i></span><b>Green area</b></div>
-      <div class="split">
-        <div><h3>&#8593; Upstairs</h3><div class="names"><div>Charles Dall&rsquo;Omo</div></div></div>
-        <div><h3>&#8595; Downstairs</h3><div class="names"><div>Ian Gilbert</div><div>Dave Harris</div><div>Hywel Roberts</div></div></div>
-      </div>
+      <div class="list"><h3>&#8593; Upstairs</h3><div class="row"><span class="n">Charles Dall&rsquo;Omo and Rachel Hunnybun</span><span class="rm">Green open area</span></div><h3>&#8595; Ground floor</h3><div class="row"><span class="n">Ian Gilbert</span><span class="rm">Green 14</span></div><div class="row"><span class="n">Dave Harris</span><span class="rm">Green 9</span></div><div class="row"><span class="n">Hywel Roberts</span><span class="rm">Green 10</span></div></div>
     </section>
     <section class="area orange">
       <div class="head"><span class="dot"><i></i></span><b>Orange area</b></div>
-      <div class="names">
-        <div>Dr Anna May</div><div>Julie Mrowicki</div><div>Alex Mrowicki</div><div>Alexis Sinclair</div>
-      </div>
+      <div class="list"><div class="row"><span class="n">Dr Anna May</span><span class="rm">Orange 3 and 4</span></div><div class="row"><span class="n">Julie Mrowicki</span><span class="rm">Orange 1</span></div><div class="row"><span class="n">Alex Mrowicki</span><span class="rm">Orange 2</span></div><div class="row"><span class="n">Alexis Sinclair</span><span class="rm">Orange open area</span></div></div>
     </section>
   </div>
 </div>

@@ -45,19 +45,28 @@ function whereFrom(t){
 // Which coloured area each workshop is in. Speakers get it from the session they lead
 // (co-presenters choose the same one); delegates get it beside each workshop they booked.
 const SPEAKER_AREAS = [
-  [/Effective Communication/i, 'Blue'], [/Give Yourself a Break/i, 'Blue'], [/Positive Psychology/i, 'Blue'],
-  [/Hollie/i, 'Blue'], [/Inclusive Leadership/i, 'Blue'],
-  [/Without Limits Lab/i, 'Green', 'upstairs'],
-  [/Essential Motivation/i, 'Green', 'downstairs'], [/Developing Curious/i, 'Green', 'downstairs'], [/Botheredness/i, 'Green', 'downstairs'],
-  [/Under Pressure/i, 'Orange'], [/Sleep Better/i, 'Orange'], [/Breathe Better/i, 'Orange'], [/Things I Love About Food/i, 'Orange']
+  // [session title, colour, room, floor]. Rooms from the EduHub 27 operational plan (Kati Taunt confirmed as Blue 6 and 7).
+  [/Effective Communication/i, 'Blue', 'Blue 6 and 7', 'first floor'],
+  [/Give Yourself a Break/i, 'Blue', 'Blue 1', 'first floor'],
+  [/Positive Psychology/i, 'Blue', 'Blue 2', 'first floor'],
+  [/Hollie/i, 'Blue', 'Blue 3', 'first floor'],
+  [/Inclusive Leadership/i, 'Blue', 'Blue 9', ''],
+  [/Without Limits Lab/i, 'Green', 'Green open area', 'upstairs'],
+  [/Essential Motivation/i, 'Green', 'Green 14', 'ground floor'],
+  [/Developing Curious/i, 'Green', 'Green 9', 'ground floor'],
+  [/Botheredness/i, 'Green', 'Green 10', 'ground floor'],
+  [/Under Pressure/i, 'Orange', 'Orange 3 and 4', ''],
+  [/Sleep Better/i, 'Orange', 'Orange 1', 'ground floor'],
+  [/Breathe Better/i, 'Orange', 'Orange 2', 'ground floor'],
+  [/Things I Love About Food/i, 'Orange', 'Orange open area', '']
 ];
 function areaFor(text){
   const hit = SPEAKER_AREAS.find(([re]) => re.test(text || ''));
-  return hit ? { colour: hit[1], floor: hit[2] || '' } : null;
+  return hit ? { colour: hit[1], room: hit[2], floor: hit[3] || '' } : null;
 }
 const speakerArea = t => t.role === 'speaker' ? areaFor(t.leading) : null;
-// A small black tag for each workshop on a delegate's badge, e.g. "GREEN upstairs".
-const areaTag = a => a ? `<span class="badge-sess-area badge-area-${a.colour.toLowerCase()}">${esc(a.colour)}${a.floor ? ` ${esc(a.floor)}` : ''}</span> ` : '';
+// A small black tag for each workshop on a delegate's badge, e.g. "GREEN 9".
+const areaTag = a => a ? `<span class="badge-sess-area badge-area-${a.colour.toLowerCase()}">${esc(a.room)}</span> ` : '';
 const positionOf = t => t.role === 'speaker' ? (t.leading || '') : t.role === 'staff' ? (t.jobTitle || '') : '';
 
 function badgeHtml(t){
@@ -71,7 +80,7 @@ function badgeHtml(t){
     <div class="badge-name">${esc(t.firstName)} ${esc(t.lastName)}</div>
     <div class="badge-where">${esc(whereFrom(t))}</div>
     ${position ? `<div class="badge-position">${esc(position)}</div>` : ''}
-    ${area ? `<div class="badge-area badge-area-${area.colour.toLowerCase()}">${esc(area.colour)} area${area.floor ? `<span>${esc(area.floor)}</span>` : ''}</div>` : ''}
+    ${area ? `<div class="badge-area badge-area-${area.colour.toLowerCase()}">${esc(area.room)}${area.floor ? `<span>${esc(area.floor)}</span>` : ''}</div>` : ''}
     ${t.foodChoice ? `<div class="badge-food"><span>Lunch:</span> ${esc(t.foodChoice)}</div>` : ''}
     ${sessions.length ? `<ul class="badge-sessions">${sessions.map(x => `<li><strong>${esc(time(x))}</strong> ${areaTag(areaFor(x.title))}${esc(x.title)}${x.room ? `, ${esc(x.room)}` : ''}</li>`).join('')}</ul>` : ''}
   </div>`;

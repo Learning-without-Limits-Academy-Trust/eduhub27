@@ -1,5 +1,10 @@
 # Changelog
 
+## Version 6.15: room names on badges
+
+### Changed
+- **Name badges** now show the room, taken from the EduHub 27 operational plan, in place of the colour alone. Speakers get a band such as "BLUE 6 AND 7 first floor". Delegates get a tag beside each workshop, such as "10:30 GREEN 9 Developing Curious Schools". Rooms: Kati Taunt Blue 6 and 7, Linda Neville Blue 1, Positive Psychology Blue 2, Nick Gazzard Blue 3, Mandy Coalter Blue 9, The Without Limits Lab Green open area (upstairs), Ian Gilbert Green 14, Dave Harris Green 9, Hywel Roberts Green 10, Dr Anna May Orange 3 and 4 (Orange 5 quiet space), Julie Mrowicki Orange 1, Alex Mrowicki Orange 2, Alexis Sinclair Orange open area.
+
 ## Version 6.14: badges show the coloured area for each workshop
 
 ### Changed
