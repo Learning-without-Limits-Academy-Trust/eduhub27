@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;600;700;900&display=swap" rel="stylesheet">
+<style>
+/* A 1920 x 1080 landscape sign in the EduHub style: which coloured area each speaker is in. */
+*{box-sizing:border-box;margin:0}
+html,body{width:1920px;height:1080px;overflow:hidden}
+body{font-family:"Source Sans 3",Arial,sans-serif;position:relative;color:#fff;
+  background:radial-gradient(1500px 1000px at 12% 8%,#098F88 0%,#00706A 48%,#00524E 100%)}
+.grid{position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.05) 1px,transparent 1px);background-size:50px 50px;
+  -webkit-mask-image:radial-gradient(1100px 800px at 50% 55%,#000 20%,transparent 80%)}
+svg.rings{position:absolute;inset:0}
+.logo-win{position:absolute;top:56px;left:90px;background:#fff;border-radius:24px;padding:18px 24px;transform:rotate(-3deg);box-shadow:0 30px 60px rgba(0,30,28,.35)}
+.logo-win img{display:block;height:88px;width:auto}
+.main{position:absolute;left:90px;right:90px;top:110px}
+.top{text-align:center}
+.kicker{font-size:36px;font-weight:700;letter-spacing:6px;text-transform:uppercase;color:#ACCE33}
+h1{font-size:104px;font-weight:900;line-height:1;margin-top:6px;letter-spacing:-1px}
+.sub{font-size:34px;font-weight:600;opacity:.9;margin-top:14px}
+.areas{margin-top:62px;display:grid;grid-template-columns:1fr 1fr 1fr;gap:40px;align-items:stretch}
+.area{background:#fff;border-radius:34px;overflow:hidden;box-shadow:0 26px 54px rgba(0,30,28,.35);color:#12302E}
+.area .head{display:flex;align-items:center;gap:20px;padding:22px 36px;color:#fff;background:var(--c)}
+.area .head .dot{width:50px;height:50px;border-radius:50%;background:#fff;display:grid;place-items:center}
+.area .head .dot i{width:28px;height:28px;border-radius:50%;background:var(--c)}
+.area .head b{font-size:58px;font-weight:900;line-height:1}
+.blue{--c:#1F6FD1}.green{--c:#2E9E48}.orange{--c:#EE7D12}
+.names{display:grid;gap:14px;padding:30px 36px 34px;font-size:44px;font-weight:700;line-height:1.1}
+.names div::before{content:"";display:inline-block;width:14px;height:14px;border-radius:50%;background:var(--c);margin:0 16px 8px 0;vertical-align:middle}
+.split{display:grid;gap:22px;padding:26px 36px 34px}
+.split h3{display:flex;align-items:center;gap:10px;font-size:26px;font-weight:900;letter-spacing:3px;text-transform:uppercase;color:var(--c);margin-bottom:10px}
+.split .names{padding:0}
+</style></head>
+<body>
+<div class="grid"></div>
+<svg class="rings" viewBox="0 0 1920 1080" preserveAspectRatio="none"><g fill="none">
+  <circle cx="1820" cy="70" r="470" stroke="#00524E" stroke-width="80" opacity=".45"/>
+  <circle cx="1820" cy="70" r="340" stroke="#73A434" stroke-width="20" opacity=".28"/>
+  <circle cx="60" cy="1140" r="430" stroke="#00524E" stroke-width="70" opacity=".4"/>
+  <circle cx="60" cy="1140" r="290" stroke="#00706A" stroke-width="24" opacity=".5"/>
+</g></svg>
+<div class="logo-win"><img src="eduhub27.png" alt="EduHub 27: Better together"></div>
+<div class="main">
+  <div class="top">
+    <div class="kicker">Speakers</div>
+    <h1>Find your area</h1>
+    <p class="sub">Look for your name, then head to that colour.</p>
+  </div>
+  <div class="areas">
+    <section class="area blue">
+      <div class="head"><span class="dot"><i></i></span><b>Blue area</b></div>
+      <div class="names">
+        <div>Kati Taunt</div><div>Linda Neville</div><div>Emily Parker</div><div>Nick Gazzard OBE</div><div>Mandy Coalter</div>
+      </div>
+    </section>
+    <section class="area green">
+      <div class="head"><span class="dot"><i></i></span><b>Green area</b></div>
+      <div class="split">
+        <div><h3>&#8593; Upstairs</h3><div class="names"><div>Charles Dall&rsquo;Omo</div></div></div>
+        <div><h3>&#8595; Downstairs</h3><div class="names"><div>Ian Gilbert</div><div>Dave Harris</div><div>Hywel Roberts</div></div></div>
+      </div>
+    </section>
+    <section class="area orange">
+      <div class="head"><span class="dot"><i></i></span><b>Orange area</b></div>
+      <div class="names">
+        <div>Dr Anna May</div><div>Julie Mrowicki</div><div>Alex Mrowicki</div><div>Alexis Sinclair</div>
+      </div>
+    </section>
+  </div>
+</div>
+</body></html>
