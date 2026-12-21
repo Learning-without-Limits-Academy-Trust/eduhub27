@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;600;700;900&family=Inter:wght@600;700;800&display=swap" rel="stylesheet">
+<style>
+/* A 1920 x 1080 PowerPoint slide: the structure of EduHub 2027 on the EduHub teal. */
+*{box-sizing:border-box;margin:0}
+:root{--mission:#098F88;--dark:#00706A;--deep:#00524E;--teal:#009189;--purple:#6F2789;--orange:#F5BA19;--lgreen:#ACCE33;--red:#CE153F;--grey:#636466;--tint:#E6F4F3;--ptint:#F4ECF8}
+html,body{width:1920px;height:1080px;overflow:hidden}
+body{font-family:"Source Sans 3",Arial,sans-serif;color:#1F1F1F;position:relative;
+  background:radial-gradient(1500px 1000px at 12% 8%,var(--mission) 0%,var(--dark) 48%,var(--deep) 100%)}
+.grid{position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.05) 1px,transparent 1px);background-size:50px 50px;
+  -webkit-mask-image:radial-gradient(1100px 800px at 30% 45%,#000 20%,transparent 80%)}
+svg.rings{position:absolute;inset:0}
+.wrap{position:absolute;inset:48px 60px;display:grid;grid-template-columns:560px 1fr;grid-template-rows:100%;gap:56px}
+
+/* Left */
+.left{display:flex;flex-direction:column;color:#fff;min-height:0}
+.pill{align-self:flex-start;display:inline-flex;align-items:center;gap:12px;padding:10px 20px;border-radius:99px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.22);
+  font-family:Inter,sans-serif;font-weight:700;font-size:17px;letter-spacing:.14em;text-transform:uppercase;color:#e3f6f3}
+.pill i{width:10px;height:10px;border-radius:50%;background:var(--lgreen);box-shadow:0 0 14px var(--lgreen)}
+.logo-win{margin:26px 0 24px;align-self:flex-start;background:#fff;border-radius:26px;padding:22px 28px;transform:rotate(-3deg);box-shadow:0 30px 60px rgba(0,30,28,.35)}
+.logo-win img{display:block;height:100px;width:auto}
+h1{font-size:84px;font-weight:900;line-height:.95;letter-spacing:-.02em}
+h1 span{display:block;background:linear-gradient(90deg,var(--lgreen),var(--orange));-webkit-background-clip:text;background-clip:text;color:transparent}
+.facts{margin-top:20px;font-size:25px;font-weight:600;color:#d9f3f0;line-height:1.35}
+.facts strong{color:#fff}
+.key{margin-top:auto;display:grid;gap:10px}
+.key div{display:flex;gap:14px;align-items:center;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.18);border-radius:16px;padding:11px 16px}
+.key b{flex:none;font-family:Inter,sans-serif;font-weight:800;font-size:15px;letter-spacing:.1em;color:#fff;border-radius:99px;padding:6px 14px}
+.key .a b{background:var(--teal);box-shadow:inset 0 0 0 2px rgba(255,255,255,.35)}.key .b b{background:var(--purple);box-shadow:inset 0 0 0 2px rgba(255,255,255,.35)}
+.key span{font-size:18px;line-height:1.25;color:#eaf7f5}
+.key span strong{color:#fff}
+.help{margin-top:12px;font-size:18px;color:#d9f3f0;line-height:1.35}
+.help strong{color:#fff}
+
+/* Right: the timeline card */
+.card{background:#fff;border-radius:32px;box-shadow:0 40px 80px rgba(0,30,28,.35);padding:24px 30px 22px;min-height:0;overflow:hidden;display:flex;flex-direction:column}
+.tl{flex:1;display:grid;grid-template-columns:118px 1fr 1fr;column-gap:14px;row-gap:7px;align-content:space-between}
+.colhead{border-radius:14px;padding:9px 16px;color:#fff}
+.colhead small{display:block;font-family:Inter,sans-serif;font-weight:800;font-size:13px;letter-spacing:.12em;opacity:.9}
+.colhead b{display:block;font-size:25px;font-weight:900;line-height:1.05}
+.colhead.a{background:var(--teal)}.colhead.b{background:var(--purple)}
+.time{font-weight:900;font-size:25px;color:var(--deep);font-variant-numeric:tabular-nums;line-height:1;padding-top:8px}
+.time small{display:block;font-weight:600;font-size:15px;color:var(--grey);margin-top:4px}
+.cell{border-left:7px solid #cfdedd;border-radius:10px;background:#F2F7F7;padding:6px 14px;display:flex;flex-direction:column;justify-content:center;min-height:54px}
+.cell.span{grid-column:2 / 4}
+.cell b{font-size:21px;font-weight:700;line-height:1.15}
+.cell small{font-size:16px;color:var(--grey);line-height:1.2}
+.k{font-family:Inter,sans-serif;font-size:11px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;margin-bottom:2px}
+.arrival{border-left-color:var(--lgreen)}.arrival .k{color:#5d6a00}
+.keynote{border-left-color:var(--teal)}.keynote .k{color:var(--teal)}
+.brk,.lunch{border-left-color:var(--orange)}.brk .k,.lunch .k{color:#8a6100}
+.workshop{border-left-color:var(--purple);background:var(--ptint)}.workshop .k{color:var(--purple)}
+.awards{border-left-color:#c98a1a;background:#FBF4E4}.awards .k{color:#8a5a00}
+.in-a{box-shadow:inset 0 4px 0 var(--teal)}.in-b{box-shadow:inset 0 4px 0 var(--purple)}
+</style></head>
+<body>
+<div class="grid"></div>
+<svg class="rings" viewBox="0 0 1920 1080" preserveAspectRatio="none"><g fill="none">
+  <circle cx="1820" cy="70" r="470" stroke="#00524E" stroke-width="80" opacity=".45"/>
+  <circle cx="1820" cy="70" r="340" stroke="#73A434" stroke-width="20" opacity=".28"/>
+  <circle cx="60" cy="1140" r="430" stroke="#00524E" stroke-width="70" opacity=".4"/>
+  <circle cx="60" cy="1140" r="290" stroke="#00706A" stroke-width="24" opacity=".5"/>
+</g></svg>
+
+<div class="wrap">
+  <section class="left">
+    <span class="pill"><i></i>Tuesday 5 January 2027</span>
+    <div class="logo-win"><img src="eduhub27.png" alt="EduHub 27: Better together"></div>
+    <h1>Your day<span>at EduHub</span></h1>
+    <p class="facts"><strong>Babington Academy</strong>, Leicester<br>08:00 to 15:00</p>
+    <div class="key">
+      <div class="a"><b>TIMELINE A</b><span><strong>Primary and central:</strong> primary school staff, the central team, primary governors and trustees</span></div>
+      <div class="b"><b>TIMELINE B</b><span><strong>Secondary:</strong> secondary school staff and secondary governors</span></div>
+    </div>
+    <p class="help"><strong>Your workshops and rooms are on your name badge.</strong> Need any support? Look for our staff in high-vis jackets.</p>
+  </section>
+
+  <section class="card">
+    <div class="tl">
+      <div></div>
+      <div class="colhead a"><small>TIMELINE A</small><b>Primary and central</b></div>
+      <div class="colhead b"><small>TIMELINE B</small><b>Secondary</b></div>
+
+      <div class="time">08:00<small>to 08:45</small></div>
+      <div class="cell span arrival"><span class="k">Arrival</span><b>Registration</b><small>Sports Block. Collect your badge, then tea or coffee</small></div>
+
+      <div class="time">08:45<small>to 09:00</small></div>
+      <div class="cell span"><b>Welcome from John Henrys, CEO</b><small>Sports hall</small></div>
+
+      <div class="time">09:00<small>to 10:00</small></div>
+      <div class="cell span keynote"><span class="k">Keynote</span><b>Graham Allcott</b><small>Sports hall</small></div>
+
+      <div class="time">10:00<small>to 10:30</small></div>
+      <div class="cell span brk"><span class="k">Break</span><b>Grab a drink and have a wander</b></div>
+
+      <div class="time">10:30<small>to 11:15</small></div>
+      <div class="cell in-a"><b>People Strategy launch</b><small>with John Henrys, Sports hall</small></div>
+      <div class="cell workshop in-b"><span class="k">Workshop</span><b>Session 1</b><small>Main School</small></div>
+
+      <div class="time">11:20<small>to 12:05</small></div>
+      <div class="cell workshop in-a"><span class="k">Workshop</span><b>Session 1</b><small>Main School</small></div>
+      <div class="cell in-b"><b>People Strategy launch</b><small>with John Henrys, Sports hall</small></div>
+
+      <div class="time">12:10<small>to 12:50</small></div>
+      <div class="cell workshop in-a"><span class="k">Workshop</span><b>Session 2</b><small>Main School</small></div>
+      <div class="cell lunch in-b"><span class="k">Lunch</span><b>Collect your lunch</b><small>Dining Hall, Main School</small></div>
+
+      <div class="time">12:55<small>to 13:35</small></div>
+      <div class="cell lunch in-a"><span class="k">Lunch</span><b>Collect your lunch</b><small>Dining Hall, Main School</small></div>
+      <div class="cell workshop in-b"><span class="k">Workshop</span><b>Session 2</b><small>Main School</small></div>
+
+      <div class="time">13:40<small>to 14:30</small></div>
+      <div class="cell span awards"><span class="k">&#9733; Awards</span><b>LwLAT Better Together Recognition Awards 2027</b><small>Sports hall</small></div>
+
+      <div class="time">14:35<small>to 14:45</small></div>
+      <div class="cell span"><b>Close from our Chair of Trustees</b><small>Sports hall</small></div>
+
+      <div class="time">14:45<small>to 14:50</small></div>
+      <div class="cell span"><b>Feedback on the day, then home</b></div>
+    </div>
+  </section>
+</div>
+</body></html>
