@@ -38,6 +38,7 @@ Open questions from Tom's list: he wrote "Emily Taylor", while the site has "Emi
 - `rolling-slides/`: PowerPoint that loops the slides, 10 seconds each.
 - `welcome-poster/`: A4 arrival sign-in poster. Its QR code opens `/eduhub/find/`.
 - `timeline-card/`: A5 timeline card.
+- `room-list/`: A4 room list by area, with a blank Room column to fill in.
 Each folder has a `render.cjs` that uses Playwright to rebuild its PNG files.
 
 ## Checks before pushing
