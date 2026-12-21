@@ -22,6 +22,8 @@ Chrome normally shows a print window. To print straight to the default printer:
 4. Open Chrome from that shortcut, sign in to the Learning Hub admin, and open **Check-in desk** (`/admin/desk/`).
 5. Under **Badge settings**, choose the badge size that matches your labels.
 
+Speaker badges also show the speaker's coloured area (blue, green upstairs, green downstairs or orange), worked out from the session they chose when booking lunch.
+
 Do a test the day before: scan a ticket, check the badge prints, then use **Undo check-in** from the ticket's admin view if needed.
 
 ## On the day

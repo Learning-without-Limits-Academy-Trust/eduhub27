@@ -42,6 +42,20 @@ function whereFrom(t){
   if(t.role === 'governor') return t.organisation ? `Governor, ${t.organisation}` : 'Governor';
   return t.organisation || '';
 }
+// Which coloured area each speaker works in, worked out from the session they lead.
+// Co-presenters choose the same session, so they get the same area.
+const SPEAKER_AREAS = [
+  [/Effective Communication/i, 'Blue'], [/Give Yourself a Break/i, 'Blue'], [/Positive Psychology/i, 'Blue'],
+  [/Hollie/i, 'Blue'], [/Inclusive Leadership/i, 'Blue'],
+  [/Without Limits Lab/i, 'Green', 'upstairs'],
+  [/Essential Motivation/i, 'Green', 'downstairs'], [/Developing Curious/i, 'Green', 'downstairs'], [/Botheredness/i, 'Green', 'downstairs'],
+  [/Under Pressure/i, 'Orange'], [/Sleep Better/i, 'Orange'], [/Breathe Better/i, 'Orange'], [/Things I Love About Food/i, 'Orange']
+];
+function speakerArea(t){
+  if(t.role !== 'speaker') return null;
+  const hit = SPEAKER_AREAS.find(([re]) => re.test(t.leading || ''));
+  return hit ? { colour: hit[1], floor: hit[2] || '' } : null;
+}
 const positionOf = t => t.role === 'speaker' ? (t.leading || '') : t.role === 'staff' ? (t.jobTitle || '') : '';
 
 function badgeHtml(t){
@@ -49,11 +63,13 @@ function badgeHtml(t){
   // Times only, as the round names differ between primary and secondary.
   const time = x => (String(x.time).match(/\d\d:\d\d/) || [''])[0];
   const position = positionOf(t);
+  const area = speakerArea(t);
   return `<div class="badge">
     <img class="badge-logo" src="${document.querySelector('.desk-logo').src}" alt="">
     <div class="badge-name">${esc(t.firstName)} ${esc(t.lastName)}</div>
     <div class="badge-where">${esc(whereFrom(t))}</div>
     ${position ? `<div class="badge-position">${esc(position)}</div>` : ''}
+    ${area ? `<div class="badge-area badge-area-${area.colour.toLowerCase()}">${esc(area.colour)} area${area.floor ? `<span>${esc(area.floor)}</span>` : ''}</div>` : ''}
     ${t.foodChoice ? `<div class="badge-food"><span>Lunch:</span> ${esc(t.foodChoice)}</div>` : ''}
     ${sessions.length ? `<ul class="badge-sessions">${sessions.map(x => `<li><strong>${esc(time(x))}</strong> ${esc(x.title)}${x.room ? `, ${esc(x.room)}` : ''}</li>`).join('')}</ul>` : ''}
   </div>`;
