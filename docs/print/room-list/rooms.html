@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;600;700;900&display=swap" rel="stylesheet">
+<style>
+/* A4 portrait room list: workshops by coloured area, with a space to write in each room. */
+@page{size:A4 portrait;margin:0}
+*{box-sizing:border-box;margin:0}
+html,body{width:210mm;height:297mm}
+body{font-family:"Source Sans 3",Arial,sans-serif;color:#12302E;-webkit-print-color-adjust:exact;print-color-adjust:exact;padding:14mm 14mm 12mm;display:flex;flex-direction:column;height:297mm;overflow:hidden}
+header{display:flex;align-items:center;justify-content:space-between;gap:8mm;padding-bottom:4mm;border-bottom:1.2mm solid #00706A}
+header img{height:15mm;width:auto}
+header .t{text-align:right}
+header h1{font-size:26pt;font-weight:900;line-height:1;color:#00524E}
+header p{font-size:11pt;font-weight:600;color:#455a5d;margin-top:1.5mm}
+.times{display:flex;align-items:center;gap:2mm;flex-wrap:nowrap;margin:4mm 0 1mm;font-size:8.6pt;white-space:nowrap}
+.times b{font-weight:700}
+.times span{background:#E6F4F3;color:#00524E;border-radius:999px;padding:.6mm 1.8mm;font-weight:700}
+.times span em{font-style:normal;font-weight:600;color:#455a5d}
+.area{flex:none;margin-top:5.5mm;border-radius:3.5mm;overflow:hidden;border:.4mm solid var(--c)}
+.area h2{background:var(--c);color:#fff;font-size:14pt;font-weight:900;padding:1.5mm 5mm;display:flex;align-items:center;gap:3mm}
+.area h2 i{width:5mm;height:5mm;border-radius:50%;background:#fff;box-shadow:inset 0 0 0 1.4mm var(--c),0 0 0 .4mm #fff}
+.area h3{font-size:9pt;font-weight:900;letter-spacing:.12em;text-transform:uppercase;color:var(--c);padding:2mm 5mm 0}
+.blue{--c:#1F6FD1}.green{--c:#2E9E48}.orange{--c:#EE7D12}
+table{width:100%;border-collapse:collapse;font-size:9.8pt}
+th{font-size:7pt;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:#636466;text-align:left;padding:1.2mm 5mm .4mm}
+td{padding:1.6mm 5mm;border-top:.25mm solid #DDE7E6;vertical-align:top;line-height:1.2}
+td.w{font-weight:700;width:52%}
+td.s{width:28%}
+td.r{width:20%}
+td.r div{border-bottom:.3mm dashed #9AAEAD;height:4.5mm}
+.foot{flex:none;margin-top:auto;padding-top:4mm;font-size:9pt;color:#636466;display:flex;justify-content:space-between}
+</style></head>
+<body>
+<header>
+  <img src="eduhub27.png" alt="EduHub 27: Better together">
+  <div class="t"><h1>Room list</h1><p>Tuesday 5 January 2027, Babington Academy</p></div>
+</header>
+<div class="times"><b>Each workshop runs at:</b>
+  <span>10:30 <em>secondary</em></span><span>11:20 <em>primary and central</em></span><span>12:10 <em>primary and central</em></span><span>12:55 <em>secondary</em></span>
+</div>
+
+<section class="area blue"><h2><i></i>Blue area</h2>
+<table><tr><th>Workshop</th><th>Speaker</th><th>Room</th></tr>
+<tr><td class="w">Effective Communication with Children and Young People</td><td class="s">Kati Taunt</td><td class="r"><div></div></td></tr>
+<tr><td class="w">Give Yourself a Break! Thoughts, Pressure and Practical Ways to Turn Things Around</td><td class="s">Linda Neville</td><td class="r"><div></div></td></tr>
+<tr><td class="w">Positive Psychology Workshops</td><td class="s">Fiona Burton and Emily Parker</td><td class="r"><div></div></td></tr>
+<tr><td class="w">Hollie's Story</td><td class="s">Nick Gazzard OBE</td><td class="r"><div></div></td></tr>
+<tr><td class="w">Inclusive Leadership</td><td class="s">Mandy Coalter</td><td class="r"><div></div></td></tr>
+</table></section>
+
+<section class="area green"><h2><i></i>Green area</h2>
+<h3>&#8593; Upstairs</h3>
+<table><tr><th>Workshop</th><th>Speaker</th><th>Room</th></tr>
+<tr><td class="w">The Without Limits Lab: design your year ahead</td><td class="s">Charles Dall&rsquo;Omo and Rachel Hunnybun</td><td class="r"><div></div></td></tr>
+</table>
+<h3>&#8595; Downstairs</h3>
+<table><tr><th>Workshop</th><th>Speaker</th><th>Room</th></tr>
+<tr><td class="w">Essential Motivation in the Classroom</td><td class="s">Ian Gilbert</td><td class="r"><div></div></td></tr>
+<tr><td class="w">Developing Curious Schools</td><td class="s">Dave Harris</td><td class="r"><div></div></td></tr>
+<tr><td class="w">Botheredness: Story, Context and the Curriculum of Being Human</td><td class="s">Hywel Roberts</td><td class="r"><div></div></td></tr>
+</table></section>
+
+<section class="area orange"><h2><i></i>Orange area</h2>
+<table><tr><th>Workshop</th><th>Speaker</th><th>Room</th></tr>
+<tr><td class="w">Under Pressure: Understanding Emotional Regulation and Its Impact on Wellbeing</td><td class="s">Dr Anna May</td><td class="r"><div></div></td></tr>
+<tr><td class="w">Sleep Better, Feel Calmer, Lift Your Mood: Discovering the Power of Emotional Aromatherapy</td><td class="s">Julie Mrowicki</td><td class="r"><div></div></td></tr>
+<tr><td class="w">Breathe Better, Feel Better: Finding Focus, Calm and Balance</td><td class="s">Alex Mrowicki</td><td class="r"><div></div></td></tr>
+<tr><td class="w">10 Things I Love About Food</td><td class="s">Alexis Sinclair</td><td class="r"><div></div></td></tr>
+</table></section>
+
+<div class="foot"><span>Keynote: Graham Allcott, Sports hall</span><span>EduHub 27: Better together</span></div>
+</body></html>
