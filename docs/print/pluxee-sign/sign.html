@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;600;700;900&family=Inter:wght@600;700;800&display=swap" rel="stylesheet">
+<style>
+/* A 1920 x 1080 sign in the EduHub style: Pluxee, Main School foyer. */
+*{box-sizing:border-box;margin:0}
+html,body{width:1920px;height:1080px;overflow:hidden}
+body{font-family:"Source Sans 3",Arial,sans-serif;position:relative;color:#fff;
+  background:radial-gradient(1500px 1000px at 12% 8%,#098F88 0%,#00706A 48%,#00524E 100%)}
+.grid{position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.05) 1px,transparent 1px);background-size:50px 50px;
+  -webkit-mask-image:radial-gradient(1100px 800px at 40% 50%,#000 20%,transparent 80%)}
+svg.rings{position:absolute;inset:0}
+.logo-win{position:absolute;top:70px;left:90px;background:#fff;border-radius:26px;padding:20px 26px;transform:rotate(-3deg);box-shadow:0 30px 60px rgba(0,30,28,.35)}
+.logo-win img{display:block;height:96px;width:auto}
+.main{position:absolute;left:90px;right:90px;top:330px}
+.name{font-size:260px;font-weight:900;line-height:.9;letter-spacing:-.03em}
+.where{display:flex;align-items:center;gap:36px;margin-top:46px}
+.where .pin{flex:none;width:120px;height:120px;border-radius:30px;display:grid;place-items:center;background:linear-gradient(135deg,#ACCE33,#F5BA19);box-shadow:0 20px 40px rgba(0,30,28,.3)}
+.where span{font-size:110px;font-weight:900;line-height:1;background:linear-gradient(90deg,#ACCE33,#F5BA19);-webkit-background-clip:text;background-clip:text;color:transparent}
+</style></head>
+<body>
+<div class="grid"></div>
+<svg class="rings" viewBox="0 0 1920 1080" preserveAspectRatio="none"><g fill="none">
+  <circle cx="1820" cy="70" r="470" stroke="#00524E" stroke-width="80" opacity=".45"/>
+  <circle cx="1820" cy="70" r="340" stroke="#73A434" stroke-width="20" opacity=".28"/>
+  <circle cx="60" cy="1140" r="430" stroke="#00524E" stroke-width="70" opacity=".4"/>
+  <circle cx="60" cy="1140" r="290" stroke="#00706A" stroke-width="24" opacity=".5"/>
+</g></svg>
+<div class="logo-win"><img src="eduhub27.png" alt="EduHub 27: Better together"></div>
+<div class="main">
+  <div class="name">Pluxee</div>
+  <div class="where">
+    <span class="pin" aria-hidden="true"><svg width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="#00524E" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s-7-6.2-7-12a7 7 0 0 1 14 0c0 5.8-7 12-7 12z"/><circle cx="12" cy="10" r="2.6"/></svg></span>
+    <span>Main School foyer</span>
+  </div>
+</div>
+</body></html>
